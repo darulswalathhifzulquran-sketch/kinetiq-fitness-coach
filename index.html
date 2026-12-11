@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f1720" />
+    <meta name="description" content="Kinetiq personal fitness coach — exercise plans, animation, nutrition and routines." />
+    <title>Kinetiq — Personal Fitness Coach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark">K</div>
+          <div>
+            <div class="brand-name">kinetiq<span>.</span></div>
+            <div class="brand-tagline">personal fitness coach</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+          <button class="nav-item" data-view="exercises"><span class="nav-icon">◒</span><span>Exercises</span><span class="nav-count">186</span></button>
+          <button class="nav-item" data-view="plans"><span class="nav-icon">▤</span><span>My plans</span></button>
+          <button class="nav-item" data-view="nutrition"><span class="nav-icon">◉</span><span>Nutrition</span></button>
+          <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span><span>Progress</span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="streak-card">
+          <div class="streak-flame">✦</div>
+          <div>
+            <strong>7 day streak</strong>
+            <span>Keep your momentum</span>
+          </div>
+          <div class="streak-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="today"></i></div>
+        </div>
+        <button class="settings-link" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="profile-mini">
+          <div class="avatar">K</div>
+          <div class="profile-copy"><strong>Kinetiq member</strong><span>Intermediate</span></div>
+          <button class="more-btn" aria-label="More options">•••</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><div class="brand-mark">K</div><span>kinetiq.</span></div>
+          <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+          <div class="top-actions">
+            <button class="icon-btn search-toggle" aria-label="Search"><span>⌕</span></button>
+            <button class="icon-btn notification-btn" aria-label="Notifications"><span>♢</span><i></i></button>
+            <button class="top-avatar">K</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view active-view">
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow">MONDAY, 10 DECEMBER 2026</p>
+              <h1>Good morning<span>.</span></h1>
+              <p class="heading-sub">A focused session today compounds into a stronger you.</p>
+            </div>
+            <button class="primary-btn open-trainer"><span>✦</span> Ask your trainer</button>
+          </div>
+
+          <div class="hero-grid">
+            <article class="hero-card">
+              <div class="hero-card-copy">
+                <div class="pill green-pill"><span class="status-dot"></span> TODAY'S FOCUS</div>
+                <h2>Lower body<br /><em>strength</em></h2>
+                <p>Build power through your glutes, quads and hamstrings with a 38-minute guided session.</p>
+                <div class="hero-meta"><span>◷ 38 min</span><span>◈ 6 exercises</span><span>▣ Intermediate</span></div>
+                <button class="light-btn start-session" data-plan="Lower body strength"><span class="play-icon">▶</span> Start session</button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orb orb-one"></div><div class="orb orb-two"></div>
+                <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+                <div class="hero-figure"><span class="figure-head"></span><span class="figure-torso"></span><span class="figure-arm arm-a"></span><span class="figure-arm arm-b"></span><span class="figure-leg leg-a"></span><span class="figure-leg leg-b"></span></div>
+                <div class="hero-label">FORM<br /><span>OVER EGO</span></div>
+              </div>
+            </article>
+
+            <article class="progress-card">
+              <div class="card-title-row"><div><span class="card-kicker">WEEKLY PROGRESS</span><h3>You're on a roll</h3></div><button class="ghost-btn" data-view="progress">View all ↗</button></div>
+              <div class="progress-main"><div class="progress-ring"><span>64<small>%</small></span></div><div><strong>4 of 6 sessions</strong><p>completed this week</p><div class="mini-bars"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i></div></div></div>
+              <div class="progress-foot"><span>Next milestone</span><strong>2 sessions to go</strong></div>
+            </article>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-icon orange">↗</span><div><span>Calories burned</span><strong>Not set</strong></div><b class="trend-up">+12%</b></div>
+            <div class="stat-card"><span class="stat-icon violet">◷</span><div><span>Training time</span><strong>2h 48m</strong></div><b class="trend-up">+8%</b></div>
+            <div class="stat-card"><span class="stat-icon blue">♢</span><div><span>Current weight</span><strong>Not set</strong></div><b class="trend-neutral">Add in settings</b></div>
+            <div class="stat-card"><span class="stat-icon green">✦</span><div><span>Consistency</span><strong>86 <small>/ 100</small></strong></div><b class="trend-up">+6%</b></div>
+          </div>
+
+          <div class="section-heading"><div><span class="card-kicker">YOUR PROGRAMME</span><h2>Keep building</h2></div><button class="text-btn" data-view="plans">See programme <span>→</span></button></div>
+          <div class="program-grid">
+            <article class="program-card program-primary"><div class="program-top"><span class="program-tag">WEEK 03 / 08</span><span class="program-more">•••</span></div><div><h3>Foundations of strength</h3><p>Strength · 4 days / week</p></div><div class="program-progress"><div><span>Progress</span><strong>42%</strong></div><div class="bar"><i style="width:42%"></i></div></div><button class="program-action" data-plan="Foundations of strength">Continue programme <span>↗</span></button></article>
+            <article class="program-card program-secondary"><div class="program-top"><span class="program-tag">RECOVERY</span><span class="program-more">•••</span></div><div><h3>Mobility reset</h3><p>Mobility · 12 min</p></div><div class="mobility-art"><span></span><span></span><span></span></div><button class="program-action" data-plan="Mobility reset">Start recovery <span>↗</span></button></article>
+            <article class="program-card program-tertiary"><div class="program-top"><span class="program-tag">NUTRITION</span><span class="program-more">•••</span></div><div><h3>Lean muscle menu</h3><p>Personal targets · 4 meals</p></div><div class="meal-line"><span>Protein</span><b>Set target</b><i><em style="width:72%"></em></i></div><div class="meal-line"><span>Carbs</span><b>Set target</b><i><em style="width:54%"></em></i></div><button class="program-action" data-view="nutrition">Open nutrition <span>↗</span></button></article>
+          </div>
+
+          <div class="section-heading upcoming-heading"><div><span class="card-kicker">UP NEXT</span><h2>Today's schedule</h2></div><button class="text-btn">Full calendar <span>→</span></button></div>
+          <div class="schedule-list">
+            <div class="schedule-item current"><div class="time-col"><strong>07:00</strong><span>AM</span></div><div class="schedule-dot"></div><div class="schedule-info"><div><span class="session-label active-label">ACTIVE SESSION</span><h3>Lower body strength</h3><p>6 exercises · 38 minutes · Gym</p></div><button class="small-start start-session" data-plan="Lower body strength">Start <span>▶</span></button></div></div>
+            <div class="schedule-item"><div class="time-col"><strong>12:30</strong><span>PM</span></div><div class="schedule-dot muted-dot"></div><div class="schedule-info"><div><span class="session-label">RECOVERY</span><h3>Protein lunch + 10 min walk</h3><p>Nutrition · Personal target</p></div><button class="small-link" data-view="nutrition">View meal →</button></div></div>
+            <div class="schedule-item"><div class="time-col"><strong>08:00</strong><span>PM</span></div><div class="schedule-dot muted-dot"></div><div class="schedule-info"><div><span class="session-label">WIND DOWN</span><h3>Hip & shoulder mobility</h3><p>6 movements · 12 minutes · Home</p></div><button class="small-link" data-plan="Mobility reset">Preview →</button></div></div>
+          </div>
+        </section>
+
+        <section id="exercisesView" class="view">
+          <div class="page-heading"><div><p class="eyebrow">MOVEMENT LIBRARY</p><h1>Find your next <em>move.</em></h1><p>Every exercise explained with a clear animation, target muscles and the right prescription for your level.</p></div><button class="primary-btn open-trainer"><span>✦</span> Ask your trainer</button></div>
+          <div class="search-panel"><div class="search-field"><span>⌕</span><input id="exerciseSearch" type="search" placeholder="Search squats, rows, planks…" autocomplete="off" /></div><div class="filter-label">FILTER BY</div><div class="filter-row"><div class="select-wrap"><label>Level</label><select id="levelFilter"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div><div class="select-wrap"><label>Equipment</label><select id="equipmentFilter"><option value="all">Any equipment</option><option value="bodyweight">No equipment</option><option value="dumbbell">Dumbbell</option><option value="barbell">Barbell</option><option value="machine">Machine</option></select></div><div class="select-wrap"><label>Where</label><select id="locationFilter"><option value="all">Home or gym</option><option value="home">At home</option><option value="gym">At gym</option></select></div></div></div>
+          <div class="category-tabs" role="tablist"><button class="category-tab active" data-category="all">All exercises <span>186</span></button><button class="category-tab" data-category="upper">Upper body <span>54</span></button><button class="category-tab" data-category="lower">Lower body <span>48</span></button><button class="category-tab" data-category="core">Core <span>32</span></button><button class="category-tab" data-category="mobility">Mobility <span>22</span></button></div>
+          <div id="exerciseGrid" class="exercise-grid"></div>
+        </section>
+
+        <section id="plansView" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">PROGRAMME BUILDER</p><h1>Plans that fit <em>your life.</em></h1><p>Pick a goal and Kinetiq builds the weekly structure, sets and repetitions for you.</p></div><button class="primary-btn"><span>＋</span> Create custom plan</button></div>
+          <div class="goal-switcher"><button class="goal-btn active" data-goal="build">Build muscle <span>↗</span></button><button class="goal-btn" data-goal="lose">Lose fat <span>↗</span></button><button class="goal-btn" data-goal="fitness">Improve fitness <span>↗</span></button></div>
+          <div class="plan-layout"><div class="plan-main"><article class="plan-feature"><div class="plan-feature-copy"><span class="program-tag">8 WEEK PROGRAMME</span><h2 id="planTitle">Foundations of strength</h2><p id="planDescription">A simple, progressive path to stronger lifts and visible lean muscle — built for an intermediate lifter training 4 days each week.</p><div class="plan-highlights"><span>▣ 4 days / week</span><span>◷ 45–60 min</span><span>↗ Progressive overload</span></div><button class="light-btn start-session" data-plan="Foundations of strength"><span class="play-icon">▶</span> Start week 3</button></div><div class="plan-circles"><div class="plan-circle p1">01<span>UPPER</span></div><div class="plan-circle p2">02<span>LOWER</span></div><div class="plan-circle p3">03<span>PUSH</span></div><div class="plan-circle p4">04<span>PULL</span></div></div></article><div class="week-list"><div class="week-row completed"><span class="week-number">01</span><div><strong>Foundation & form</strong><p>Movement patterns · 4 sessions</p></div><span class="week-status">✓</span></div><div class="week-row completed"><span class="week-number">02</span><div><strong>Volume & control</strong><p>Tempo work · 4 sessions</p></div><span class="week-status">✓</span></div><div class="week-row current-week"><span class="week-number">03</span><div><strong>Progressive overload</strong><p>Strength focus · 4 sessions</p></div><span class="week-status">IN PROGRESS</span></div><div class="week-row"><span class="week-number">04</span><div><strong>Strength under fatigue</strong><p>Supersets · 4 sessions</p></div><span class="week-lock">⌑</span></div></div></div><aside class="plan-side"><div class="side-card"><span class="card-kicker">YOUR SETTINGS</span><h3>Training profile</h3><div class="setting-line"><span>Goal</span><strong>Lean muscle</strong></div><div class="setting-line"><span>Experience</span><strong>Intermediate</strong></div><div class="setting-line"><span>Equipment</span><strong>Gym + dumbbells</strong></div><div class="setting-line"><span>Days available</span><strong>4 days</strong></div><button class="outline-btn">Edit preferences <span>→</span></button></div><div class="quote-card"><span>“</span><p>Consistency is a skill. Train it one session at a time.</p><small>— Kinetiq coach</small></div></aside></div>
+        </section>
+
+        <section id="nutritionView" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">FUEL YOUR GOAL</p><h1>Eat with <em>intention.</em></h1><p>Simple, flexible nutrition targets that support the way you want to train.</p></div><button class="primary-btn"><span>＋</span> Add a meal</button></div>
+          <div class="nutrition-switch"><button class="nutrition-goal active" data-nutrition="build">Build muscle</button><button class="nutrition-goal" data-nutrition="lose">Lose fat</button><button class="nutrition-goal" data-nutrition="maintain">Maintain</button></div>
+          <div class="nutrition-summary"><div class="calorie-summary"><div class="calorie-ring"><div><strong id="calorieValue">Not set</strong><span>daily kcal</span></div></div><div><span class="card-kicker">TODAY'S TARGET</span><h3 id="calorieTitle">Lean muscle fuel</h3><p>Based on your profile, activity and current goal.</p><button class="text-btn">Adjust targets <span>→</span></button></div></div><div class="macro-card"><div class="card-title-row"><span class="card-kicker">MACROS</span><span class="macro-total">Personal targets</span></div><div class="macro-row"><div><span class="macro-dot protein-dot"></span><strong>Protein</strong><small>Set in profile</small></div><i><em style="width:72%"></em></i><b>—</b></div><div class="macro-row"><div><span class="macro-dot carbs-dot"></span><strong>Carbs</strong><small>Set in profile</small></div><i><em style="width:54%"></em></i><b>—</b></div><div class="macro-row"><div><span class="macro-dot fats-dot"></span><strong>Fats</strong><small>Set in profile</small></div><i><em style="width:38%"></em></i><b>—</b></div></div></div>
+          <div class="section-heading"><div><span class="card-kicker">TODAY'S MENU</span><h2>Easy meals, all day</h2></div><button class="text-btn">Full meal plan <span>→</span></button></div><div class="meal-grid"><article class="meal-card"><div class="meal-time">BREAKFAST <span>08:00</span></div><div class="meal-visual breakfast-visual"><span>◒</span></div><h3>Greek yoghurt power bowl</h3><p>Yoghurt · oats · banana · almond butter</p><div class="meal-macros"><span>420 kcal</span><span>28g protein</span><span>42g carbs</span></div><button class="meal-check">＋ Log meal</button></article><article class="meal-card"><div class="meal-time">LUNCH <span>12:30</span></div><div class="meal-visual lunch-visual"><span>◉</span></div><h3>Chicken rice nourish bowl</h3><p>Chicken · basmati rice · greens · tahini</p><div class="meal-macros"><span>620 kcal</span><span>46g protein</span><span>68g carbs</span></div><button class="meal-check">＋ Log meal</button></article><article class="meal-card"><div class="meal-time">SNACK <span>04:30</span></div><div class="meal-visual snack-visual"><span>✦</span></div><h3>Peanut butter protein toast</h3><p>Wholegrain toast · peanut butter · whey</p><div class="meal-macros"><span>310 kcal</span><span>22g protein</span><span>30g carbs</span></div><button class="meal-check">＋ Log meal</button></article><article class="meal-card"><div class="meal-time">DINNER <span>08:00</span></div><div class="meal-visual dinner-visual"><span>◈</span></div><h3>Salmon & roasted vegetables</h3><p>Salmon · potato · broccoli · lemon</p><div class="meal-macros"><span>560 kcal</span><span>42g protein</span><span>38g carbs</span></div><button class="meal-check">＋ Log meal</button></article></div>
+        </section>
+
+        <section id="progressView" class="view">
+          <div class="page-heading compact-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h1>Small wins, <em>stacked.</em></h1><p>See how your training, recovery and consistency are moving you forward.</p></div><button class="date-btn">Last 8 weeks <span>⌄</span></button></div>
+          <div class="progress-dashboard"><div class="chart-card"><div class="card-title-row"><div><span class="card-kicker">TRAINING VOLUME</span><h3>Strong upward trend</h3></div><span class="chart-change">+18.4%</span></div><div class="chart"><div class="chart-y"><span>12k</span><span>8k</span><span>4k</span><span>0</span></div><div class="chart-area"><div class="chart-gridline one"></div><div class="chart-gridline two"></div><div class="chart-gridline three"></div><svg viewBox="0 0 600 210" preserveAspectRatio="none" aria-label="Training volume chart"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8f16b" stop-opacity=".30"/><stop offset="1" stop-color="#b8f16b" stop-opacity="0"/></linearGradient></defs><path d="M0 175 C50 161,58 172,92 148 S150 152,178 122 S230 138,270 103 S322 112,350 87 S409 104,446 74 S498 81,530 43 S570 54,600 21 V210 H0 Z" fill="url(#chartFill)"/><path d="M0 175 C50 161,58 172,92 148 S150 152,178 122 S230 138,270 103 S322 112,350 87 S409 104,446 74 S498 81,530 43 S570 54,600 21" fill="none" stroke="#b8f16b" stroke-width="3"/><circle cx="530" cy="43" r="5" fill="#0f1720" stroke="#b8f16b" stroke-width="3"/></svg><div class="chart-x"><span>OCT 14</span><span>OCT 28</span><span>NOV 11</span><span>NOV 25</span><span>DEC 10</span></div></div></div><div class="chart-legend"><span><i></i> Total volume</span><span>Measured in kg</span></div></div><div class="progress-kpis"><div class="kpi-card"><span class="stat-icon green">✓</span><span>Sessions completed</span><strong>34</strong><small>of 40 planned</small></div><div class="kpi-card"><span class="stat-icon violet">◷</span><span>Avg. session time</span><strong>42m</strong><small>+4m this month</small></div><div class="kpi-card"><span class="stat-icon orange">↗</span><span>Best streak</span><strong>12 days</strong><small>Personal best</small></div></div></div>
+          <div class="section-heading"><div><span class="card-kicker">BODY CHECK-IN</span><h2>Measurements</h2></div><button class="text-btn">Update check-in <span>→</span></button></div><div class="measurement-grid"><div><span>Weight</span><strong>Not set</strong><b>Add in settings</b></div><div><span>Chest</span><strong>Not set</strong><b>Add in settings</b></div><div><span>Waist</span><strong>Not set</strong><b>Add in settings</b></div><div><span>Shoulders</span><strong>Not set</strong><b>Add in settings</b></div></div>
+        </section>
+
+        <section id="settingsView" class="view"><div class="page-heading compact-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Make it <em>yours.</em></h1><p>Fine-tune your training experience and profile.</p></div></div><div class="settings-grid"><div class="side-card"><span class="card-kicker">PROFILE</span><h3>Training profile</h3><div class="profile-large"><div class="avatar big-avatar">K</div><div><strong>Kinetiq member</strong><span>Intermediate · Personal data not set</span></div><button class="outline-btn">Edit</button></div><div class="setting-line"><span>Primary goal</span><strong>Build lean muscle</strong></div><div class="setting-line"><span>Training location</span><strong>Gym + home</strong></div><div class="setting-line"><span>Available days</span><strong>4 days / week</strong></div></div><div class="side-card"><span class="card-kicker">APP SETTINGS</span><h3>Experience</h3><div class="toggle-line"><div><strong>Workout reminders</strong><span>Get a nudge before each session</span></div><button class="toggle on"><i></i></button></div><div class="toggle-line"><div><strong>Sound & vibration</strong><span>Keep exercise cues active</span></div><button class="toggle on"><i></i></button></div><div class="toggle-line"><div><strong>Coach check-ins</strong><span>Weekly progress prompts</span></div><button class="toggle"><i></i></button></div><button class="outline-btn full-btn">Manage notifications <span>→</span></button></div></div></section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation"><button class="mobile-nav-item active" data-view="dashboard"><span>⌂</span><small>Home</small></button><button class="mobile-nav-item" data-view="exercises"><span>◒</span><small>Exercises</small></button><button class="mobile-nav-item center-action open-trainer"><span>✦</span><small>Coach</small></button><button class="mobile-nav-item" data-view="nutrition"><span>◉</span><small>Nutrition</small></button><button class="mobile-nav-item" data-view="progress"><span>↗</span><small>Progress</small></button></nav>
+    </div>
+
+    <div id="exerciseModal" class="modal-backdrop" aria-hidden="true"><div class="exercise-modal" role="dialog" aria-modal="true"><button class="modal-close" aria-label="Close">×</button><div class="modal-animation"><div class="animation-grid"></div><div class="motion-figure" id="motionFigure"><span class="motion-head"></span><span class="motion-torso"></span><span class="motion-arm ma-one"></span><span class="motion-arm ma-two"></span><span class="motion-leg ml-one"></span><span class="motion-leg ml-two"></span></div><div class="motion-label">MOVE<br /><small>WITH CONTROL</small></div></div><div class="modal-content"><div class="pill green-pill"><span class="status-dot"></span><span id="modalLevel">INTERMEDIATE</span></div><h2 id="modalTitle">Goblet squat</h2><p id="modalDescription">A knee-dominant lower body movement that builds strong, balanced legs.</p><div class="modal-meta"><div><span>SETS</span><strong id="modalSets">4</strong></div><div><span>REPS</span><strong id="modalReps">10–12</strong></div><div><span>REST</span><strong id="modalRest">90 sec</strong></div></div><div class="target-box"><span class="card-kicker">TARGET MUSCLES</span><div id="modalTargets" class="target-chips"><span>Quads</span><span>Glutes</span><span>Core</span></div></div><div class="form-note"><span>◎</span><div><strong>Form cue</strong><p id="modalCue">Keep your chest tall and drive through the whole foot.</p></div></div><button class="primary-btn full-btn modal-start start-session" data-plan="Exercise session"><span>▶</span> Add to today’s workout</button></div></div></div>
+
+    <div id="trainerDrawer" class="drawer-backdrop" aria-hidden="true"><aside class="trainer-drawer"><div class="drawer-header"><div><span class="card-kicker">KINETIQ COACH</span><h2>Your trainer is here.</h2></div><button class="drawer-close">×</button></div><div class="coach-profile"><div class="coach-avatar">K</div><div><strong>Coach K</strong><span>Online · Ready to help</span></div><span class="online-dot"></span></div><div class="chat-area"><div class="chat-bubble coach-bubble">Hello! What do you want to focus on today?</div><div class="quick-prompts"><button>Build me a plan</button><button>What should I eat?</button><button>Fix my squat</button></div><div class="chat-bubble user-bubble hidden" id="userBubble"></div><div class="chat-bubble coach-bubble hidden" id="coachReply"></div></div><div class="chat-input"><input id="coachInput" type="text" placeholder="Ask anything about your training…" /><button id="sendCoach">↗</button></div></aside></div>
+
+    <div id="workoutToast" class="workout-toast" aria-live="polite"><div class="toast-icon">▶</div><div><strong>Session ready</strong><span id="toastText">Your workout is queued.</span></div><button id="toastStart">Start now</button><button class="toast-close" id="toastClose">×</button></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
