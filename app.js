@@ -1,3 +1,4 @@
+import {decorateCards,showDemo,stopDemo,installIntegration,realCoach,saveCloudSession,signedIn} from './integration.js';
 const exercises = [
   { id:'goblet-squat', name:'Goblet squat', category:'lower', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Quads','Glutes','Core'], prescription:'4 sets × 10–12 reps', sets:'4', reps:'10–12', rest:'90 sec', type:'squat', description:'A knee-dominant lower body movement that builds strong, balanced legs.', cue:'Keep your chest tall and drive through the whole foot.' },
   { id:'push-up', name:'Push-up', category:'upper', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Chest','Triceps','Core'], prescription:'3 sets × 8–15 reps', sets:'3', reps:'8–15', rest:'60 sec', type:'push', description:'The classic upper-body press for a strong chest, arms and braced trunk.', cue:'Create one straight line from your head to your heels.' },
@@ -48,7 +49,7 @@ function renderExercises() {
       <div class="exercise-thumb"><div class="thumb-grid"></div><span class="thumb-tag">${ex.level.toUpperCase()}</span><div class="thumb-person ${ex.type}"></div>${ex.equipment !== 'bodyweight' ? '<span class="tiny-equipment"></span>' : ''}</div>
       <div class="exercise-body"><h3>${ex.name}</h3><p>${ex.prescription} · ${ex.location === 'home' ? 'At home' : 'At gym'}</p><div class="exercise-foot"><div class="exercise-targets">${ex.muscle.slice(0,2).map(m => `<span>${m}</span>`).join('')}</div><button class="view-exercise" data-exercise="${ex.id}">View form ↗</button></div></div>
     </article>`).join('');
-  $$('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise)));
+  $('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise))); decorateCards();
 }
 
 function openExercise(id) {
@@ -63,21 +64,20 @@ function openExercise(id) {
   $('#modalRest').textContent = ex.rest;
   $('#modalTargets').innerHTML = ex.muscle.map(m => `<span>${m}</span>`).join('');
   $('#modalCue').textContent = ex.cue;
-  const figure = $('#motionFigure');
-  figure.className = `motion-figure ${ex.type}`;
+  showDemo(ex);
   const modal = $('#exerciseModal');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
 }
 
-function closeModal() { const modal = $('#exerciseModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+function closeModal() { stopDemo(); const modal = $('#exerciseModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
 function showToast(plan) {
   $('#toastText').textContent = `${plan} is ready when you are.`;
   $('#toastStart').textContent = 'Start now';
   $('#toastStart').onclick = openWorkoutTimer;
   $('#workoutToast').classList.add('show');
 }
-function hideToast() { $('#workoutToast').classList.remove('show'); }
+function hideToast() { if(window.workoutInterval){clearInterval(window.workoutInterval);window.workoutInterval=null;} $('#workoutToast').classList.remove('show'); }
 
 function openTrainer() { $('#trainerDrawer').classList.add('open'); $('#trainerDrawer').setAttribute('aria-hidden','false'); }
 function closeTrainer() { $('#trainerDrawer').classList.remove('open'); $('#trainerDrawer').setAttribute('aria-hidden','true'); }
@@ -96,7 +96,7 @@ function bindEvents() {
   $('.drawer-close').addEventListener('click', closeTrainer);
   $('#trainerDrawer').addEventListener('click', e => { if (e.target === $('#trainerDrawer')) closeTrainer(); });
   $('#toastClose').addEventListener('click', hideToast);
-  $('#toastStart').addEventListener('click', () => { hideToast(); openWorkoutTimer(); });
+  // Timer uses a single onclick handler to prevent duplicate intervals.
   $('#exerciseSearch').addEventListener('input', e => { state.search = e.target.value; renderExercises(); });
   $('#levelFilter').addEventListener('change', e => { state.level = e.target.value; renderExercises(); });
   $('#equipmentFilter').addEventListener('change', e => { state.equipment = e.target.value; renderExercises(); });
@@ -119,24 +119,18 @@ function updateNutrition() {
   const copy = { build:['2,450','Lean muscle fuel'], lose:['1,920','Fat loss fuel'], maintain:['2,180','Balanced daily fuel'] }[state.nutrition];
   $('#calorieValue').textContent = copy[0]; $('#calorieTitle').textContent = copy[1];
 }
-function sendCoachMessage(message) {
-  if (!message.trim()) return;
-  $('#coachInput').value = '';
-  const user = $('#userBubble'); const reply = $('#coachReply');
-  user.textContent = message; user.classList.remove('hidden');
-  const q=message.toLowerCase();
-  const match=exercises.find(ex=>q.includes(ex.name.toLowerCase())) || exercises.find(ex=>ex.muscle.some(m=>q.includes(m.toLowerCase())&&m.length>3));
-  if (/[\u0D00-\u0D7F]/.test(message)) {
-    reply.textContent='ഇത് നിലവിൽ preset coaching guide ആണ്; പൂർണ്ണ AI trainer അല്ല. Exercise Library-ൽ muscle name അല്ലെങ്കിൽ exercise name ഇംഗ്ലീഷിൽ search ചെയ്യാം. ശരിയായ form പാലിച്ച് കുറഞ്ഞ ഭാരത്തിൽ ആരംഭിക്കുക. വേദനയോ തലകറക്കമോ ഉണ്ടെങ്കിൽ നിർത്തുക.';
-  } else if (match && !q.includes('squat')) { reply.textContent=match.name+' — '+match.description+' '+match.cue+' Suggested starter volume: '+match.prescription+'. Rest '+match.rest+'. Adjust to your ability.'; }
-  else reply.textContent = message.toLowerCase().includes('eat') ? 'Aim for a protein source at every meal, add a colourful plant food, then adjust portions to your goal. Open Nutrition to review example meals.' : message.toLowerCase().includes('squat') ? 'Try a slower 3-second lowering phase. Keep your full foot grounded and let your knees track over your second toe.' : 'Start with 3 strength sessions, one mobility day, and a protein target you can repeat. Use My plans to explore the starter programmes.';
-  reply.classList.add('hidden'); setTimeout(() => reply.classList.remove('hidden'), 450);
-  $('.chat-area').scrollTop = $('.chat-area').scrollHeight;
+async function sendCoachMessage(message) {
+ if(!message.trim()||$('#sendCoach').disabled)return;
+ $('#coachInput').value=''; const chat=$('.chat-area'); const question=document.createElement('div');question.className='chat-bubble user-bubble';question.textContent=message;chat.append(question);const reply=document.createElement('div');reply.className='chat-bubble coach-bubble';reply.textContent='Connecting to your coach…';chat.append(reply);$('#sendCoach').disabled=true;chat.scrollTop=chat.scrollHeight;
+ try{reply.textContent=await realCoach(message)}catch(e){reply.textContent=e.message;}finally{$('#sendCoach').disabled=false;chat.scrollTop=chat.scrollHeight;}
 }
 function openWorkoutTimer() {
-  const toast = $('#workoutToast'); $('#toastText').textContent = 'Warm-up first · 38 minutes planned.'; $('#toastStart').textContent = 'Finish'; toast.classList.add('show');
-  let seconds = 0; const old = window.workoutInterval; if (old) clearInterval(old); window.workoutInterval = setInterval(() => { seconds += 1; const mins = String(Math.floor(seconds / 60)).padStart(2,'0'); const secs = String(seconds % 60).padStart(2,'0'); $('#toastText').textContent = `Session in progress · ${mins}:${secs}`; }, 1000);
-  $('#toastStart').onclick = () => { clearInterval(window.workoutInterval); if(seconds>0){storedSessions.push({date:new Date().toISOString(),seconds});try{localStorage.setItem('kinetiq.sessions.v1',JSON.stringify(storedSessions));$('#toastText').textContent='Session time saved on this device.';}catch{$('#toastText').textContent='Session ended; device storage unavailable.';}refreshSavedSessions();}else{$('#toastText').textContent='Session ended.';} $('#toastStart').textContent = 'Done'; $('#toastStart').onclick = hideToast; };
+ const toast=$('#workoutToast');if(window.workoutInterval)clearInterval(window.workoutInterval);
+ $('#toastText').textContent='Session in progress';$('#toastStart').textContent='Finish';toast.classList.add('show');
+ const start=Date.now();const beganSignedIn=signedIn();
+ window.workoutInterval=setInterval(()=>{const seconds=Math.floor((Date.now()-start)/1000);$('#toastText').textContent='Session in progress · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');},1000);
+ $('#toastStart').onclick=async()=>{clearInterval(window.workoutInterval);window.workoutInterval=null;const seconds=Math.min(86400,Math.floor((Date.now()-start)/1000));$('#toastStart').disabled=true;
+ try{if(seconds>0){const entry={date:new Date().toISOString(),seconds};if(beganSignedIn){const saved=await saveCloudSession(entry);$('#toastText').textContent=saved?'Session saved to your cloud account.':'Cloud save failed. Session was not saved.';}else{storedSessions.push(entry);localStorage.setItem('kinetiq.sessions.v1',JSON.stringify(storedSessions));refreshSavedSessions();$('#toastText').textContent='Guest session saved on this device.';}}else{$('#toastText').textContent='Session ended.';}}catch{$('#toastText').textContent='Session could not be saved.';}finally{$('#toastStart').disabled=false;$('#toastStart').textContent='Done';$('#toastStart').onclick=hideToast;}};
 }
 
 renderExercises(); bindEvents();
@@ -153,3 +147,5 @@ function refreshSavedSessions(){
  const foot=document.querySelector('.progress-foot strong');if(foot)foot.textContent='Keep training consistently';
 }
 refreshSavedSessions();
+
+installIntegration();
