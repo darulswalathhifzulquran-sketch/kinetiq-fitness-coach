@@ -27,7 +27,7 @@ const cues={
 'neck-isometric':'തല ചലിപ്പിക്കാതെ കൈകൊണ്ട് നേരിയ പ്രതിരോധം നൽകുക. കഴുത്തിന് വേദനയോ തലകറക്കമോ ഉണ്ടെങ്കിൽ നിർത്തുക.'
 };
 let language=localStorage.getItem('kinetiq.language')==='ml'?'ml':'en';
-let user=null,history=[],photoTimer=null,profile={};
+let user=null,history=[],photoTimer=null;
 let refresh=()=>{};
 const tr=(en,ml)=>language==='ml'?ml:en;
 const q=s=>document.querySelector(s);
@@ -72,26 +72,29 @@ function setLanguage(value){
 }
 function updateAccount(){const button=q('#kinetiqAccount');if(button)button.textContent=user?tr('My account','എന്റെ അക്കൗണ്ട്'):tr('Sign in','ലോഗിൻ');const status=q('#cloudAccountStatus');if(status)status.textContent=user?user.email:cloud.configured?tr('Sign in to save progress across devices.','പുരോഗതി ക്ലൗഡിൽ സേവ് ചെയ്യാൻ ലോഗിൻ ചെയ്യുക.'):tr('Cloud setup required. Guest mode is available.','ക്ലൗഡ് ക്രമീകരണം ആവശ്യമാണ്. ഗസ്റ്റ് മോഡ് ലഭ്യമാണ്.');}
 async function updateHistory(){const panel=q('#cloudHistory');if(!panel)return;panel.replaceChildren();if(!user){panel.textContent=tr('Sign in to view cloud workout history.','ക്ലൗഡ് ചരിത്രം കാണാൻ ലോഗിൻ ചെയ്യുക.');return;}try{const items=await cloud.getSessions();if(!items.length){panel.textContent=tr('No cloud sessions yet.','ക്ലൗഡിൽ സെഷനുകളില്ല.');return;}for(const item of items.slice(0,20)){const p=document.createElement('p');p.textContent=new Date(item.performed_at).toLocaleDateString(language==='ml'?'ml-IN':'en-IN')+' · '+Math.round(item.seconds/60)+' min';panel.append(p);}}catch(e){panel.textContent=e.message;}}
-export async function saveCloudSession(entry){if(!user)return null;try{await cloud.addSession({...entry,id:crypto.randomUUID()});await updateHistory();return true}catch(e){return false}}
-export function signedIn(){return Boolean(user)}
+export async function saveCloudSession(entry,owner){if(!user||user.id!==owner)return false;try{await cloud.addSession({...entry,id:crypto.randomUUID()});await updateHistory();return true}catch(e){return false}}
+export function signedIn(){return user?.id||null}
 export function coachEnabled(){return cloud.configured&&Boolean(user)}
 export async function realCoach(message){
  const text=message.trim();if(!text)return '';
  if(!user)throw new Error(tr('Sign in to access the AI personal trainer.','AI ട്രെയിനറിനായി ലോഗിൻ ചെയ്യുക.'));
  if(!cloud.configured)throw new Error('Cloud setup required.');
- const answer=await cloud.askCoach(text,language,history);
+ const owner=user.id;const form=q('#trainingProfile');let request=text;if(form?.elements.share?.checked){const values=Object.fromEntries(new FormData(form));request=('Training preferences (user approved): '+JSON.stringify(values)+'\nQuestion: '+text).slice(0,1800);}const answer=await cloud.askCoach(request,language,history);if(user?.id!==owner)throw new Error('Account changed. Ask again.');
  history.push({role:'user',content:text},{role:'assistant',content:answer});history=history.slice(-6);
  return answer;
 }
+async function loadPreferences(){const form=q('#trainingProfile');if(!form)return;form.reset();if(!user)return;const owner=user.id;try{const data=await cloud.getProfile();if(user?.id!==owner)return;for(const [k,v] of Object.entries(data)){const field=form.elements.namedItem(k);if(!field)continue;if(field.type==='checkbox')field.checked=v==='on';else field.value=v;}}catch(e){q('#profileStatus').textContent=e.message;}}
 export function installIntegration(){
  const actions=q('.top-actions');const lang=document.createElement('button');lang.id='kinetiqLang';lang.className='outline-btn';lang.onclick=()=>setLanguage(language==='en'?'ml':'en');
  const account=document.createElement('button');account.id='kinetiqAccount';account.className='primary-btn';actions.prepend(lang,account);
  const dialog=document.createElement('dialog');dialog.id='kinetiqAuth';dialog.innerHTML='<form method="dialog"><button class="auth-close" aria-label="Close">×</button></form><h2>My account / അക്കൗണ്ട്</h2><p id="cloudAccountStatus"></p><form id="authForm"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="current-password"></label><button type="submit" class="primary-btn">Sign in</button><button type="button" id="registerAccount" class="outline-btn">Create account</button></form><button id="logoutAccount" class="outline-btn" hidden>Sign out</button><p id="authMessage" role="status"></p>';
  document.body.append(dialog);account.onclick=()=>{updateAccount();dialog.showModal();};
- const form=q('#authForm');const message=q('#authMessage');const change=()=>{form.hidden=Boolean(user);q('#logoutAccount').hidden=!user;updateAccount();updateHistory();};
+ const form=q('#authForm');const message=q('#authMessage');const change=()=>{form.hidden=Boolean(user);q('#logoutAccount').hidden=!user;updateAccount();updateHistory();loadPreferences();};
  async function authAction(register){if(!form.reportValidity())return;if(!cloud.configured){message.textContent='Cloud setup required. Contact the app administrator.';return;}const data=new FormData(form);message.textContent='Connecting…';try{if(register){const ok=await cloud.signUp(data.get('email'),data.get('password'));message.textContent=ok?'Account created.':'Check your email to confirm your account, then sign in.';}else{await cloud.signIn(data.get('email'),data.get('password'));message.textContent='Signed in.';}user=await cloud.currentUser();history=[];form.reset();change();}catch(e){message.textContent=e.message;}}
  form.onsubmit=e=>{e.preventDefault();authAction(false)};q('#registerAccount').onclick=()=>authAction(true);
- q('#logoutAccount').onclick=async()=>{try{await cloud.signOut()}catch{}finally{user=null;history=[];message.textContent='Signed out.';change();}};
+ q('#logoutAccount').onclick=async()=>{try{await cloud.signOut()}catch{}finally{user=null;history=[];document.querySelectorAll('.chat-area .user-bubble:not(#userBubble),.chat-area .coach-bubble:not(:first-child):not(#coachReply)').forEach(n=>n.remove());message.textContent='Signed out.';change();}};
+ const preferences=document.createElement('section');preferences.className='side-card cloud-history';preferences.innerHTML='<h3>Training profile / പരിശീലന പ്രൊഫൈൽ</h3><form id="trainingProfile" class="training-profile"><label>Goal / ലക്ഷ്യം<select name="goal"><option>Muscle gain</option><option>Fat loss</option><option>Body recomposition</option><option>Fitness</option></select></label><label>Level / നിലവാരം<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Equipment / ഉപകരണങ്ങൾ<select name="equipment"><option>No equipment</option><option>Dumbbells</option><option>Gym equipment</option></select></label><label>Minutes / മിനിറ്റ്<input type="number" name="minutes" min="10" max="90" value="45" required></label><label>Rest days / വിശ്രമദിനങ്ങൾ<input name="restDays" maxlength="80" placeholder="Wednesday, Sunday"></label><label><input name="share" type="checkbox"> Include these training preferences in AI coach questions</label><button class="primary-btn" type="submit">Save profile</button><p id="profileStatus" role="status"></p></form>';q('#settingsView').append(preferences);
+ const pf=q('#trainingProfile');pf.onsubmit=async e=>{e.preventDefault();const status=q('#profileStatus');if(!user){status.textContent='Sign in to save cloud preferences.';return;}const data=Object.fromEntries(new FormData(pf));try{await cloud.setProfile(data);status.textContent='Profile saved to your account.';}catch(e){status.textContent=e.message;}};
  const historyPanel=document.createElement('section');historyPanel.className='side-card cloud-history';historyPanel.innerHTML='<h3>Cloud workout history / പരിശീലന ചരിത്രം</h3><div id="cloudHistory">Sign in to view cloud workout history.</div>';q('#progressView').append(historyPanel);
  const note=document.createElement('p');note.className='media-credit';note.innerHTML='Position photographs: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener noreferrer">Free Exercise DB</a> (repository declares public domain; independent rights review pending). Full-motion licensed videos are not included.';
  q('#exercisesView').append(note);
