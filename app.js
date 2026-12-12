@@ -8,17 +8,34 @@ const exercises = [
   { id:'lat-pulldown', name:'Lat pulldown', category:'upper', level:'intermediate', equipment:'machine', location:'gym', muscle:['Lats','Biceps','Upper back'], prescription:'4 sets × 10–12 reps', sets:'4', reps:'10–12', rest:'90 sec', type:'pull', description:'A supported vertical pull to build your back and improve shoulder control.', cue:'Lead with your elbows and pause when the bar reaches your chest.' },
   { id:'mountain-climber', name:'Mountain climber', category:'core', level:'advanced', equipment:'bodyweight', location:'home', muscle:['Core','Hip flexors','Shoulders'], prescription:'4 sets × 30 sec', sets:'4', reps:'30 sec', rest:'45 sec', type:'plank', description:'A dynamic core drill that raises your heart rate without equipment.', cue:'Keep shoulders stacked above hands while your legs move quickly.' },
   { id:'barbell-bench', name:'Barbell bench press', category:'upper', level:'advanced', equipment:'barbell', location:'gym', muscle:['Chest','Triceps','Shoulders'], prescription:'4 sets × 6–8 reps', sets:'4', reps:'6–8', rest:'120 sec', type:'push', description:'A progressive horizontal press for upper-body strength and muscle.', cue:'Pull your shoulder blades down and back before unracking.' },
-{"id":"lateral-raise","name":"Dumbbell lateral raise","category":"upper","level":"beginner","equipment":"dumbbell","location":"home","muscle":["Side delts","Shoulders"],"sets":"3","reps":"12–20","rest":"60 sec","type":"row","description":"Shoulder-width accessory. Use a light weight that allows strict control.","cue":"Raise the arms out to the sides with soft elbows, stop near shoulder height and lower slowly.","prescription":"3 sets × 12–20"},
-{"id":"hammer-curl","name":"Hammer curl","category":"upper","level":"beginner","equipment":"dumbbell","location":"home","muscle":["Forearms","Biceps"],"sets":"3","reps":"10–15","rest":"60 sec","type":"row","description":"Neutral-grip elbow flexion for the brachialis and brachioradialis.","cue":"Keep palms facing each other and elbows close to the body. Avoid swinging.","prescription":"3 sets × 10–15"},
-{"id":"dumbbell-shrug","name":"Dumbbell shrug","category":"upper","level":"beginner","equipment":"dumbbell","location":"home","muscle":["Upper traps","Grip"],"sets":"3","reps":"12–20","rest":"60 sec","type":"row","description":"Upper-trapezius accessory for shoulder elevation.","cue":"Raise shoulders straight upward, pause and lower. Do not roll the shoulders.","prescription":"3 sets × 12–20"},
-{"id":"reverse-crunch","name":"Reverse crunch","category":"core","level":"beginner","equipment":"bodyweight","location":"home","muscle":["Abs","Core"],"sets":"3","reps":"10–15","rest":"45 sec","type":"plank","description":"Controlled abdominal exercise with posterior pelvic tilt.","cue":"Bring bent knees toward your chest and gently curl your pelvis off the floor without swinging.","prescription":"3 sets × 10–15"},
-{"id":"calf-raise","name":"Standing calf raise","category":"lower","level":"beginner","equipment":"bodyweight","location":"home","muscle":["Calves"],"sets":"3","reps":"15–25","rest":"60 sec","type":"squat","description":"Ankle plantar flexion for calf strength.","cue":"Use a wall for balance, rise onto the balls of the feet, pause, then lower under control.","prescription":"3 sets × 15–25"},
-{"id":"romanian-deadlift","name":"Dumbbell Romanian deadlift","category":"lower","level":"intermediate","equipment":"dumbbell","location":"home","muscle":["Hamstrings","Glutes","Back"],"sets":"3","reps":"10–15","rest":"90 sec","type":"deadlift","description":"Hip-hinge exercise for the posterior chain.","cue":"Keep knees softly bent, push hips back and keep dumbbells close. Stop before your back rounds.","prescription":"3 sets × 10–15"},
-{"id":"floor-press","name":"Dumbbell floor press","category":"upper","level":"beginner","equipment":"dumbbell","location":"home","muscle":["Chest","Triceps","Front delts"],"sets":"3","reps":"8–15","rest":"90 sec","type":"push","description":"Horizontal press with the floor limiting shoulder extension.","cue":"Lie on your back, lower elbows gently to the floor, then press without bouncing.","prescription":"3 sets × 8–15"},
-{"id":"neck-isometric","name":"Gentle neck isometrics","category":"upper","level":"beginner","equipment":"bodyweight","location":"home","muscle":["Neck"],"sets":"2","reps":"5 sec / direction","rest":"45 sec","type":"plank","description":"Gentle neck-strengthening drill, not a guaranteed neck-bulking exercise.","cue":"Keep head neutral. Use your palm for light resistance front, back and each side. No movement or breath holding. Stop for pain or dizziness.","prescription":"2 sets × 5 sec / direction"}
+  { id:'lateral-raise', name:'Dumbbell lateral raise', category:'upper', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Side delts','Shoulders'], sets:'3', reps:'12–20', rest:'60 sec', type:'row', description:'Shoulder-width accessory. Use a light weight that allows strict control.', cue:'Raise the arms out to the sides with soft elbows, stop near shoulder height and lower slowly.', prescription:'3 sets × 12–20' },
+  { id:'hammer-curl', name:'Hammer curl', category:'upper', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Forearms','Biceps'], sets:'3', reps:'10–15', rest:'60 sec', type:'row', description:'Neutral-grip elbow flexion for the brachialis and brachioradialis.', cue:'Keep palms facing each other and elbows close to the body. Avoid swinging.', prescription:'3 sets × 10–15' },
+  { id:'dumbbell-shrug', name:'Dumbbell shrug', category:'upper', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Upper traps','Grip'], sets:'3', reps:'12–20', rest:'60 sec', type:'row', description:'Upper-trapezius accessory for shoulder elevation.', cue:'Raise shoulders straight upward, pause and lower. Do not roll the shoulders.', prescription:'3 sets × 12–20' },
+  { id:'reverse-crunch', name:'Reverse crunch', category:'core', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Abs','Core'], sets:'3', reps:'10–15', rest:'45 sec', type:'plank', description:'Controlled abdominal exercise with posterior pelvic tilt.', cue:'Bring bent knees toward your chest and gently curl your pelvis off the floor without swinging.', prescription:'3 sets × 10–15' },
+  { id:'calf-raise', name:'Standing calf raise', category:'lower', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Calves'], sets:'3', reps:'15–25', rest:'60 sec', type:'squat', description:'Ankle plantar flexion for calf strength.', cue:'Use a wall for balance, rise onto the balls of the feet, pause, then lower under control.', prescription:'3 sets × 15–25' },
+  { id:'romanian-deadlift', name:'Dumbbell Romanian deadlift', category:'lower', level:'intermediate', equipment:'dumbbell', location:'home', muscle:['Hamstrings','Glutes','Back'], sets:'3', reps:'10–15', rest:'90 sec', type:'deadlift', description:'Hip-hinge exercise for the posterior chain.', cue:'Keep knees softly bent, push hips back and keep dumbbells close. Stop before your back rounds.', prescription:'3 sets × 10–15' },
+  { id:'floor-press', name:'Dumbbell floor press', category:'upper', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Chest','Triceps','Front delts'], sets:'3', reps:'8–15', rest:'90 sec', type:'push', description:'Horizontal press with the floor limiting shoulder extension.', cue:'Lie on your back, lower elbows gently to the floor, then press without bouncing.', prescription:'3 sets × 8–15' },
+  { id:'neck-isometric', name:'Gentle neck isometrics', category:'upper', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Neck'], sets:'2', reps:'5 sec / direction', rest:'45 sec', type:'plank', description:'Gentle neck-strengthening drill, not a guaranteed neck-bulking exercise.', cue:'Keep head neutral. Use your palm for light resistance front, back and each side. No movement or breath holding. Stop for pain or dizziness.', prescription:'2 sets × 5 sec / direction' },
+  { id:'shoulder-circles', name:'Shoulder circles', category:'mobility', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Shoulders','Upper back'], prescription:'2 sets × 10 / direction', sets:'2', reps:'10 / direction', rest:'30 sec', type:'pull', description:'A gentle shoulder warm-up to explore a comfortable range of motion.', cue:'Move slowly and keep your ribs stacked over your hips.' },
+  { id:'hip-flexor-stretch', name:'Half-kneeling hip stretch', category:'mobility', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Hip flexors','Glutes'], prescription:'2 sets × 30 sec / side', sets:'2', reps:'30 sec / side', rest:'30 sec', type:'lunge', description:'A controlled stretch for the front of the hip after sitting or training.', cue:'Tuck the pelvis gently and avoid arching your lower back.' },
 ];
 
-const state = { currentView:'dashboard', category:'all', search:'', level:'all', equipment:'all', location:'all', plan:'build', nutrition:'build', selectedExercise: null };
+const sessionKey = 'kinetiq-sessions-v1';
+function loadSessions() {
+  try {
+    const current = JSON.parse(localStorage.getItem(sessionKey) || '[]');
+    const previous = JSON.parse(localStorage.getItem('kinetiq.sessions.v1') || '[]');
+    const entries = [...(Array.isArray(previous) ? previous : []), ...(Array.isArray(current) ? current : [])];
+    const seen = new Set();
+    return entries.filter(item => item && Number.isFinite(item.seconds) && !Number.isNaN(Date.parse(item.endedAt || item.date))).map(item => ({ plan:item.plan || 'Workout session', seconds:item.seconds, endedAt:item.endedAt || item.date })).filter(item => {
+      const key = `${item.endedAt}|${item.seconds}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  } catch { return []; }
+}
+const state = { currentView:'dashboard', category:'all', search:'', level:'all', equipment:'all', location:'all', plan:'build', nutrition:'build', selectedExercise: null, sessionPlan:'Workout session', sessions:loadSessions() };
 const $ = (selector, scope=document) => scope.querySelector(selector);
 const $$ = (selector, scope=document) => [...scope.querySelectorAll(selector)];
 
@@ -34,6 +51,13 @@ function setView(view) {
 function renderExercises() {
   const grid = $('#exerciseGrid');
   if (!grid) return;
+  $$('.category-tab').forEach(tab => {
+    const count = tab.dataset.category === 'all' ? exercises.length : exercises.filter(ex => ex.category === tab.dataset.category).length;
+    const label = $('span', tab);
+    if (label) label.textContent = count;
+  });
+  const navCount = $('.nav-count');
+  if (navCount) navCount.textContent = exercises.length;
   const filtered = exercises.filter(ex => {
     const matchesSearch = !state.search || `${ex.name} ${ex.muscle.join(' ')}`.toLowerCase().includes(state.search.toLowerCase());
     const matchesCategory = state.category === 'all' || ex.category === state.category;
@@ -63,6 +87,7 @@ function openExercise(id) {
   $('#modalRest').textContent = ex.rest;
   $('#modalTargets').innerHTML = ex.muscle.map(m => `<span>${m}</span>`).join('');
   $('#modalCue').textContent = ex.cue;
+  $('.modal-start').dataset.plan = ex.name;
   const figure = $('#motionFigure');
   figure.className = `motion-figure ${ex.type}`;
   const modal = $('#exerciseModal');
@@ -72,22 +97,70 @@ function openExercise(id) {
 
 function closeModal() { const modal = $('#exerciseModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
 function showToast(plan) {
+  hideToast();
+  state.sessionPlan = plan;
   $('#toastText').textContent = `${plan} is ready when you are.`;
   $('#toastStart').textContent = 'Start now';
   $('#toastStart').onclick = openWorkoutTimer;
   $('#workoutToast').classList.add('show');
 }
-function hideToast() { $('#workoutToast').classList.remove('show'); }
+function hideToast() {
+  $('#workoutToast').classList.remove('show');
+  clearInterval(window.workoutInterval);
+  window.workoutInterval = null;
+}
 
-function openTrainer() { $('#trainerDrawer').classList.add('open'); $('#trainerDrawer').setAttribute('aria-hidden','false'); }
+function renderProgress() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  const week = state.sessions.filter(item => new Date(item.endedAt) >= start && new Date(item.endedAt) <= now);
+  const count = week.length;
+  const percent = Math.min(100, Math.round(count / 4 * 100));
+  $('#weeklyPercent').innerHTML = `${percent}<small>%</small>`;
+  $('#weeklyRing').style.background = `conic-gradient(var(--lime) 0 ${percent}%, #252a2d ${percent}% 100%)`;
+  $('#weeklySessions').textContent = count ? `${count} of 4 sessions` : 'No sessions logged';
+  $('#weeklyDescription').textContent = count ? 'completed this week' : 'Begin your first workout';
+  $('#weeklyMilestone').textContent = count >= 4 ? 'Weekly goal complete' : count ? `${4 - count} to your weekly goal` : 'Your first session';
+  $('#weeklyBars').innerHTML = Array.from({length:4}, (_, index) => `<i class="${index < count ? 'done' : ''}"></i>`).join('');
+  $('#weeklyCount').textContent = count ? `${count} / 4` : '—';
+  const total = week.reduce((sum, item) => sum + item.seconds, 0);
+  $('#trainingTime').textContent = total ? total >= 3600 ? `${Math.floor(total / 3600)}h ${Math.floor(total % 3600 / 60)}m` : `${Math.floor(total / 60)}m ${String(total % 60).padStart(2,'0')}s` : '—';
+
+  const days = new Set(state.sessions.map(item => new Date(item.endedAt).toDateString()));
+  let streak = 0;
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!days.has(day.toDateString())) day.setDate(day.getDate() - 1);
+  while (days.has(day.toDateString())) { streak++; day.setDate(day.getDate() - 1); }
+  $('#streakTitle').textContent = streak ? `${streak} day streak` : 'Start your streak';
+  $('#streakSubtitle').textContent = streak ? 'Keep your momentum' : 'Your first session starts here';
+  $$('.streak-dots i').forEach((dot, index) => dot.classList.toggle('today', index < Math.min(streak, 7)));
+
+  $('#progressEmpty').classList.toggle('hidden', state.sessions.length > 0);
+  $('#progressHistory').classList.toggle('hidden', state.sessions.length === 0);
+  $('#historyTotal').textContent = `${state.sessions.length} total`;
+  const history = $('#sessionHistory');
+  history.replaceChildren();
+  state.sessions.slice().reverse().forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    const copy = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = item.plan;
+    const date = document.createElement('span');
+    date.textContent = new Intl.DateTimeFormat('en-IN', { dateStyle:'medium', timeStyle:'short' }).format(new Date(item.endedAt));
+    copy.append(title, date);
+    const duration = document.createElement('b');
+    duration.textContent = `${Math.floor(item.seconds / 60)}m ${String(item.seconds % 60).padStart(2,'0')}s`;
+    row.append(copy, duration);
+    history.append(row);
+  });
+}
+
+function openTrainer() { $('#trainerDrawer').classList.add('open'); $('#trainerDrawer').setAttribute('aria-hidden','false'); $('#coachInput').focus(); }
 function closeTrainer() { $('#trainerDrawer').classList.remove('open'); $('#trainerDrawer').setAttribute('aria-hidden','true'); }
 
 function bindEvents() {
-  $$('.nav-item, .mobile-nav-item, [data-view]').forEach(button => {
-    if (button.classList.contains('text-btn') || button.classList.contains('ghost-btn') || button.classList.contains('program-action') || button.classList.contains('small-link') || button.classList.contains('settings-link')) {
-      button.addEventListener('click', () => setView(button.dataset.view));
-    } else if (button.dataset.view) button.addEventListener('click', () => setView(button.dataset.view));
-  });
+  $$('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   $$('.open-trainer').forEach(button => button.addEventListener('click', openTrainer));
   $$('.start-session').forEach(button => button.addEventListener('click', () => { closeModal(); showToast(button.dataset.plan || 'Workout session'); }));
   $('.search-toggle').addEventListener('click', () => { setView('exercises'); setTimeout(() => $('#exerciseSearch').focus(), 250); });
@@ -96,7 +169,8 @@ function bindEvents() {
   $('.drawer-close').addEventListener('click', closeTrainer);
   $('#trainerDrawer').addEventListener('click', e => { if (e.target === $('#trainerDrawer')) closeTrainer(); });
   $('#toastClose').addEventListener('click', hideToast);
-  $('#toastStart').addEventListener('click', () => { hideToast(); openWorkoutTimer(); });
+  $$('.top-avatar, .more-btn').forEach(button => button.addEventListener('click', () => setView('settings')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeTrainer(); hideToast(); } });
   $('#exerciseSearch').addEventListener('input', e => { state.search = e.target.value; renderExercises(); });
   $('#levelFilter').addEventListener('change', e => { state.level = e.target.value; renderExercises(); });
   $('#equipmentFilter').addEventListener('change', e => { state.equipment = e.target.value; renderExercises(); });
@@ -108,7 +182,7 @@ function bindEvents() {
   $$('.quick-prompts button').forEach(btn => btn.addEventListener('click', () => sendCoachMessage(btn.textContent)));
   $('#sendCoach').addEventListener('click', () => sendCoachMessage($('#coachInput').value));
   $('#coachInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendCoachMessage(e.target.value); });
-  $$('.meal-check').forEach(btn => btn.addEventListener('click', () => { btn.textContent = btn.textContent.includes('Logged') ? '＋ Log meal' : '✓ Logged'; btn.classList.toggle('logged'); }));
+  $$('.meal-check').forEach(btn => btn.addEventListener('click', () => { const selected = btn.classList.toggle('logged'); btn.textContent = selected ? '✓ Selected' : '＋ Select idea'; }));
 }
 
 function updatePlanCopy() {
@@ -116,7 +190,7 @@ function updatePlanCopy() {
   $('#planTitle').textContent = copy[0]; $('#planDescription').textContent = copy[1];
 }
 function updateNutrition() {
-  const copy = { build:['2,450','Lean muscle fuel'], lose:['1,920','Fat loss fuel'], maintain:['2,180','Balanced daily fuel'] }[state.nutrition];
+  const copy = { build:['—','Lean muscle fuel'], lose:['—','Fat loss fuel'], maintain:['—','Balanced daily fuel'] }[state.nutrition];
   $('#calorieValue').textContent = copy[0]; $('#calorieTitle').textContent = copy[1];
 }
 function sendCoachMessage(message) {
@@ -124,32 +198,34 @@ function sendCoachMessage(message) {
   $('#coachInput').value = '';
   const user = $('#userBubble'); const reply = $('#coachReply');
   user.textContent = message; user.classList.remove('hidden');
-  const q=message.toLowerCase();
-  const match=exercises.find(ex=>q.includes(ex.name.toLowerCase())) || exercises.find(ex=>ex.muscle.some(m=>q.includes(m.toLowerCase())&&m.length>3));
-  if (/[\u0D00-\u0D7F]/.test(message)) {
-    reply.textContent='ഇത് നിലവിൽ preset coaching guide ആണ്; പൂർണ്ണ AI trainer അല്ല. Exercise Library-ൽ muscle name അല്ലെങ്കിൽ exercise name ഇംഗ്ലീഷിൽ search ചെയ്യാം. ശരിയായ form പാലിച്ച് കുറഞ്ഞ ഭാരത്തിൽ ആരംഭിക്കുക. വേദനയോ തലകറക്കമോ ഉണ്ടെങ്കിൽ നിർത്തുക.';
-  } else if (match && !q.includes('squat')) { reply.textContent=match.name+' — '+match.description+' '+match.cue+' Suggested starter volume: '+match.prescription+'. Rest '+match.rest+'. Adjust to your ability.'; }
-  else reply.textContent = message.toLowerCase().includes('eat') ? 'Aim for a protein source at every meal, add a colourful plant food, then adjust portions to your goal. Open Nutrition to review example meals.' : message.toLowerCase().includes('squat') ? 'Try a slower 3-second lowering phase. Keep your full foot grounded and let your knees track over your second toe.' : 'Start with 3 strength sessions, one mobility day, and a protein target you can repeat. Use My plans to explore the starter programmes.';
+  const query = message.toLowerCase();
+  const match = exercises.find(ex => query.includes(ex.name.toLowerCase())) || exercises.find(ex => ex.muscle.some(muscle => muscle.length > 3 && query.includes(muscle.toLowerCase())));
+  reply.textContent = /malayalam|[\u0D00-\u0D7F]/.test(query)
+    ? 'ഇത് preset coaching guide ആണ്; live AI trainer അല്ല. Exercise Library-ൽ exercise അല്ലെങ്കിൽ muscle name ഇംഗ്ലീഷിൽ search ചെയ്ത് form cues കാണാം. വേദനയോ തലകറക്കമോ ഉണ്ടെങ്കിൽ നിർത്തി പരിശീലകന്റെ സഹായം തേടുക.'
+    : match
+      ? `${match.name} — ${match.description} ${match.cue} Suggested starting volume: ${match.prescription}. Rest ${match.rest}. Adjust to your ability.`
+    : /eat|food|meal|nutrition/.test(query)
+      ? 'A useful starting point: include a protein source and fruit or vegetables at each meal. Set portions after you add your goal and profile; these are general suggestions.'
+      : /squat|form|technique/.test(query)
+        ? 'Try a controlled lowering phase, keep your whole foot grounded and let your knees follow your toes. Stop if a movement causes pain and ask a qualified trainer to check your form in person.'
+        : 'A simple starting plan is three strength sessions and one mobility day. Share your goal, available equipment and time so I can suggest a more suitable structure.';
   reply.classList.add('hidden'); setTimeout(() => reply.classList.remove('hidden'), 450);
   $('.chat-area').scrollTop = $('.chat-area').scrollHeight;
 }
 function openWorkoutTimer() {
-  const toast = $('#workoutToast'); $('#toastText').textContent = 'Warm-up first · 38 minutes planned.'; $('#toastStart').textContent = 'Finish'; toast.classList.add('show');
+  const toast = $('#workoutToast'); $('#toastText').textContent = 'Warm up first · session timer started.'; $('#toastStart').textContent = 'Finish'; toast.classList.add('show');
   let seconds = 0; const old = window.workoutInterval; if (old) clearInterval(old); window.workoutInterval = setInterval(() => { seconds += 1; const mins = String(Math.floor(seconds / 60)).padStart(2,'0'); const secs = String(seconds % 60).padStart(2,'0'); $('#toastText').textContent = `Session in progress · ${mins}:${secs}`; }, 1000);
-  $('#toastStart').onclick = () => { clearInterval(window.workoutInterval); if(seconds>0){storedSessions.push({date:new Date().toISOString(),seconds});try{localStorage.setItem('kinetiq.sessions.v1',JSON.stringify(storedSessions));$('#toastText').textContent='Session time saved on this device.';}catch{$('#toastText').textContent='Session ended; device storage unavailable.';}refreshSavedSessions();}else{$('#toastText').textContent='Session ended.';} $('#toastStart').textContent = 'Done'; $('#toastStart').onclick = hideToast; };
+  $('#toastStart').onclick = () => {
+    clearInterval(window.workoutInterval); window.workoutInterval = null;
+    state.sessions.push({ plan:state.sessionPlan, seconds:Math.max(1, seconds), endedAt:new Date().toISOString() });
+    let stored = true;
+    try { localStorage.setItem(sessionKey, JSON.stringify(state.sessions)); } catch { stored = false; }
+    renderProgress();
+    $('#toastText').textContent = stored ? 'Session saved to your browser. Nice work.' : 'Session finished. Browser storage is unavailable.';
+    $('#toastStart').textContent = 'Done'; $('#toastStart').onclick = hideToast;
+  };
 }
 
-renderExercises(); bindEvents();
-document.querySelector('.nav-count').textContent = exercises.length;
-document.querySelectorAll('.category-tab').forEach(tab => { const count = tab.querySelector('span'); if(count)count.textContent = exercises.filter(ex=>tab.dataset.category==='all'||ex.category===tab.dataset.category).length; });
-const storedSessions = (()=>{try{return JSON.parse(localStorage.getItem('kinetiq.sessions.v1')||'[]')}catch{return []}})();
-function refreshSavedSessions(){
- const count=document.querySelector('.progress-kpis .kpi-card strong'); if(count)count.textContent=storedSessions.length;
- const mins=storedSessions.reduce((total,x)=>total+x.seconds,0)/60;
- const avg=document.querySelectorAll('.progress-kpis .kpi-card strong')[1];if(avg)avg.textContent=storedSessions.length?Math.round(mins/storedSessions.length)+'m':'—';
- const progress=document.querySelector('.progress-main strong');if(progress)progress.textContent=storedSessions.length+' saved sessions';
- const p=document.querySelector('.progress-main p');if(p)p.textContent='on this device';
- const ring=document.querySelector('.progress-ring span');if(ring)ring.textContent=storedSessions.length;
- const foot=document.querySelector('.progress-foot strong');if(foot)foot.textContent='Keep training consistently';
-}
-refreshSavedSessions();
+const todayLabel = $('#todayLabel');
+if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
+renderExercises(); renderProgress(); bindEvents();
