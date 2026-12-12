@@ -6,7 +6,7 @@ Feature branch: feature/coach-cloud-bilingual. Existing main and Vercel project 
 2. In the EXISTING Vercel project settings, add the following environment variables for the correct deployment environment:
    - VITE_SUPABASE_URL and SUPABASE_URL: the same project URL
    - VITE_SUPABASE_PUBLISHABLE_KEY and SUPABASE_PUBLISHABLE_KEY: the same public publishable key (legacy anon key is also supported)
-   - SUPABASE_SERVICE_ROLE_KEY: legacy service_role key, SERVER ONLY (never VITE_ prefix)
+   - SUPABASE_SECRET_KEY: modern sb_secret_ key, SERVER ONLY (never VITE_ prefix)
    - OPENAI_API_KEY: server only
    - OPENAI_MODEL: a Responses API model available to the API project
 3. Set a budget/usage limit in the API account. The SQL quota restricts each signed-in account to 20 coach calls per UTC day. Add email verification, abuse prevention and billing monitoring before public launch. No API secrets in this repository or chat.
