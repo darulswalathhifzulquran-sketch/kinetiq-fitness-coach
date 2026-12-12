@@ -1,3 +1,4 @@
+import {decorateCards,showDemo,stopDemo,installIntegration,realCoach,saveCloudSession,signedIn} from './integration.js';
 const exercises = [
   { id:'goblet-squat', name:'Goblet squat', category:'lower', level:'beginner', equipment:'dumbbell', location:'home', muscle:['Quads','Glutes','Core'], prescription:'4 sets × 10–12 reps', sets:'4', reps:'10–12', rest:'90 sec', type:'squat', description:'A knee-dominant lower body movement that builds strong, balanced legs.', cue:'Keep your chest tall and drive through the whole foot.' },
   { id:'push-up', name:'Push-up', category:'upper', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Chest','Triceps','Core'], prescription:'3 sets × 8–15 reps', sets:'3', reps:'8–15', rest:'60 sec', type:'push', description:'The classic upper-body press for a strong chest, arms and braced trunk.', cue:'Create one straight line from your head to your heels.' },
@@ -72,7 +73,7 @@ function renderExercises() {
       <div class="exercise-thumb"><div class="thumb-grid"></div><span class="thumb-tag">${ex.level.toUpperCase()}</span><div class="thumb-person ${ex.type}"></div>${ex.equipment !== 'bodyweight' ? '<span class="tiny-equipment"></span>' : ''}</div>
       <div class="exercise-body"><h3>${ex.name}</h3><p>${ex.prescription} · ${ex.location === 'home' ? 'At home' : 'At gym'}</p><div class="exercise-foot"><div class="exercise-targets">${ex.muscle.slice(0,2).map(m => `<span>${m}</span>`).join('')}</div><button class="view-exercise" data-exercise="${ex.id}">View form ↗</button></div></div>
     </article>`).join('');
-  $$('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise)));
+  $('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise))); decorateCards();
 }
 
 function openExercise(id) {
@@ -88,14 +89,13 @@ function openExercise(id) {
   $('#modalTargets').innerHTML = ex.muscle.map(m => `<span>${m}</span>`).join('');
   $('#modalCue').textContent = ex.cue;
   $('.modal-start').dataset.plan = ex.name;
-  const figure = $('#motionFigure');
-  figure.className = `motion-figure ${ex.type}`;
+  showDemo(ex);
   const modal = $('#exerciseModal');
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
 }
 
-function closeModal() { const modal = $('#exerciseModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+function closeModal() { stopDemo(); const modal = $('#exerciseModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
 function showToast(plan) {
   hideToast();
   state.sessionPlan = plan;
@@ -193,39 +193,20 @@ function updateNutrition() {
   const copy = { build:['—','Lean muscle fuel'], lose:['—','Fat loss fuel'], maintain:['—','Balanced daily fuel'] }[state.nutrition];
   $('#calorieValue').textContent = copy[0]; $('#calorieTitle').textContent = copy[1];
 }
-function sendCoachMessage(message) {
-  if (!message.trim()) return;
-  $('#coachInput').value = '';
-  const user = $('#userBubble'); const reply = $('#coachReply');
-  user.textContent = message; user.classList.remove('hidden');
-  const query = message.toLowerCase();
-  const match = exercises.find(ex => query.includes(ex.name.toLowerCase())) || exercises.find(ex => ex.muscle.some(muscle => muscle.length > 3 && query.includes(muscle.toLowerCase())));
-  reply.textContent = /malayalam|[\u0D00-\u0D7F]/.test(query)
-    ? 'ഇത് preset coaching guide ആണ്; live AI trainer അല്ല. Exercise Library-ൽ exercise അല്ലെങ്കിൽ muscle name ഇംഗ്ലീഷിൽ search ചെയ്ത് form cues കാണാം. വേദനയോ തലകറക്കമോ ഉണ്ടെങ്കിൽ നിർത്തി പരിശീലകന്റെ സഹായം തേടുക.'
-    : match
-      ? `${match.name} — ${match.description} ${match.cue} Suggested starting volume: ${match.prescription}. Rest ${match.rest}. Adjust to your ability.`
-    : /eat|food|meal|nutrition/.test(query)
-      ? 'A useful starting point: include a protein source and fruit or vegetables at each meal. Set portions after you add your goal and profile; these are general suggestions.'
-      : /squat|form|technique/.test(query)
-        ? 'Try a controlled lowering phase, keep your whole foot grounded and let your knees follow your toes. Stop if a movement causes pain and ask a qualified trainer to check your form in person.'
-        : 'A simple starting plan is three strength sessions and one mobility day. Share your goal, available equipment and time so I can suggest a more suitable structure.';
-  reply.classList.add('hidden'); setTimeout(() => reply.classList.remove('hidden'), 450);
-  $('.chat-area').scrollTop = $('.chat-area').scrollHeight;
+async function sendCoachMessage(message) {
+ if(!message.trim()||$('#sendCoach').disabled)return;
+ $('#coachInput').value=''; const chat=$('.chat-area'); const question=document.createElement('div');question.className='chat-bubble user-bubble';question.textContent=message;chat.append(question);const reply=document.createElement('div');reply.className='chat-bubble coach-bubble';reply.textContent='Connecting to your coach…';chat.append(reply);$('#sendCoach').disabled=true;chat.scrollTop=chat.scrollHeight;
+ try{reply.textContent=await realCoach(message)}catch(e){reply.textContent=e.message;}finally{$('#sendCoach').disabled=false;chat.scrollTop=chat.scrollHeight;}
 }
 function openWorkoutTimer() {
-  const toast = $('#workoutToast'); $('#toastText').textContent = 'Warm up first · session timer started.'; $('#toastStart').textContent = 'Finish'; toast.classList.add('show');
-  let seconds = 0; const old = window.workoutInterval; if (old) clearInterval(old); window.workoutInterval = setInterval(() => { seconds += 1; const mins = String(Math.floor(seconds / 60)).padStart(2,'0'); const secs = String(seconds % 60).padStart(2,'0'); $('#toastText').textContent = `Session in progress · ${mins}:${secs}`; }, 1000);
-  $('#toastStart').onclick = () => {
-    clearInterval(window.workoutInterval); window.workoutInterval = null;
-    state.sessions.push({ plan:state.sessionPlan, seconds:Math.max(1, seconds), endedAt:new Date().toISOString() });
-    let stored = true;
-    try { localStorage.setItem(sessionKey, JSON.stringify(state.sessions)); } catch { stored = false; }
-    renderProgress();
-    $('#toastText').textContent = stored ? 'Session saved to your browser. Nice work.' : 'Session finished. Browser storage is unavailable.';
-    $('#toastStart').textContent = 'Done'; $('#toastStart').onclick = hideToast;
-  };
+ const toast=$('#workoutToast');clearInterval(window.workoutInterval);
+ $('#toastText').textContent='Session in progress';$('#toastStart').textContent='Finish';toast.classList.add('show');
+ const start=Date.now(), owner=signedIn(), plan=state.sessionPlan;
+ window.workoutInterval=setInterval(()=>{const seconds=Math.floor((Date.now()-start)/1000);$('#toastText').textContent='Session in progress · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');},1000);
+ $('#toastStart').onclick=async()=>{clearInterval(window.workoutInterval);window.workoutInterval=null;const seconds=Math.min(86400,Math.floor((Date.now()-start)/1000));$('#toastStart').disabled=true;
+ try{if(seconds>0){const entry={date:new Date().toISOString(),seconds};if(owner){const saved=await saveCloudSession(entry,owner);$('#toastText').textContent=saved?'Session saved to your cloud account.':'Cloud save failed. Session was not saved.';}else{state.sessions.push({plan,seconds,endedAt:entry.date});localStorage.setItem(sessionKey,JSON.stringify(state.sessions));renderProgress();$('#toastText').textContent='Guest session saved on this device.';}}else{$('#toastText').textContent='Session ended.';}}catch{$('#toastText').textContent='Session could not be saved.';}finally{$('#toastStart').disabled=false;$('#toastStart').textContent='Done';$('#toastStart').onclick=hideToast;}};
 }
 
 const todayLabel = $('#todayLabel');
 if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
-renderExercises(); renderProgress(); bindEvents();
+renderExercises(); renderProgress(); bindEvents(); installIntegration();
