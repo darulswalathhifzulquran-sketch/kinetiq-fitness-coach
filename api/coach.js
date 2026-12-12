@@ -1,8 +1,8 @@
 export default async function handler(req,res) {
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
-  const {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,SUPABASE_SERVICE_ROLE_KEY,OPENAI_API_KEY,OPENAI_MODEL}=process.env;
-  if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!SUPABASE_SERVICE_ROLE_KEY||!OPENAI_API_KEY||!OPENAI_MODEL)
+  const {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,SUPABASE_SECRET_KEY,OPENAI_API_KEY,OPENAI_MODEL}=process.env;
+  if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!SUPABASE_SECRET_KEY||!OPENAI_API_KEY||!OPENAI_MODEL)
     return res.status(503).json({error:'AI coach is not configured. Ask the app administrator.'});
   const authorization=req.headers.authorization;
   if(typeof authorization!=='string'||!authorization.startsWith('Bearer '))return res.status(401).json({error:'Sign in first.'});
@@ -14,7 +14,7 @@ export default async function handler(req,res) {
     if(!auth.ok)return res.status(401).json({error:'Sign in again.'});
     const user=await auth.json();
     if(!user.id)return res.status(401).json({error:'Sign in again.'});
-    const quota=await fetch(base+'/rest/v1/rpc/kinetiq_take_coach_quota',{method:'POST',headers:{apikey:SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_user:user.id}),signal:AbortSignal.timeout(8000)});
+    const quota=await fetch(base+'/rest/v1/rpc/kinetiq_take_coach_quota',{method:'POST',headers:{apikey:SUPABASE_SECRET_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_user:user.id}),signal:AbortSignal.timeout(8000)});
     if(!quota.ok)return res.status(503).json({error:'Coach quota service unavailable.'});
     if(await quota.json()!==true)return res.status(429).json({error:'Daily coach limit reached (20 questions).'});
     const language=body.language==='ml'?'Malayalam with English exercise names':'English';
