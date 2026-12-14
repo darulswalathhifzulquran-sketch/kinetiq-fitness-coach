@@ -21,6 +21,1566 @@ const exercises = [
   { id:'hip-flexor-stretch', name:'Half-kneeling hip stretch', category:'mobility', level:'beginner', equipment:'bodyweight', location:'home', muscle:['Hip flexors','Glutes'], prescription:'2 sets × 30 sec / side', sets:'2', reps:'30 sec / side', rest:'30 sec', type:'lunge', description:'A controlled stretch for the front of the hip after sitting or training.', cue:'Tuck the pelvis gently and avoid arching your lower back.' },
 ];
 
+exercises.push(...[
+ {
+  "id": "incline-push-up",
+  "name": "Incline push-up",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Chest",
+   "Triceps",
+   "Front delts"
+  ],
+  "sets": "2–3",
+  "reps": "8–15",
+  "rest": "60 sec",
+  "type": "push",
+  "description": "Targets Chest, Triceps, Front delts. Use an appropriate load and pain-free range.",
+  "cue": "Place hands on a stable raised surface. Keep body straight and lower chest toward the support.",
+  "prescription": "2–3 sets × 8–15"
+ },
+ {
+  "id": "close-grip-push-up",
+  "name": "Close-grip push-up",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Triceps",
+   "Chest"
+  ],
+  "sets": "3",
+  "reps": "8–15",
+  "rest": "75 sec",
+  "type": "push",
+  "description": "Targets Triceps, Chest. Use an appropriate load and pain-free range.",
+  "cue": "Place hands slightly inside shoulder width. Keep elbows close and lower under control.",
+  "prescription": "3 sets × 8–15"
+ },
+ {
+  "id": "decline-push-up",
+  "name": "Feet-elevated push-up",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Upper chest",
+   "Front delts",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "6–12",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Upper chest, Front delts, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Place feet on a stable low platform. Brace the trunk and lower chest without sagging hips.",
+  "prescription": "3 sets × 6–12"
+ },
+ {
+  "id": "pike-push-up",
+  "name": "Pike push-up",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "6–12",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Raise hips into an inverted V. Lower head toward the floor between hands and press back.",
+  "prescription": "3 sets × 6–12"
+ },
+ {
+  "id": "archer-push-up",
+  "name": "Archer push-up",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Chest",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "5–8 / side",
+  "rest": "120 sec",
+  "type": "push",
+  "description": "Targets Chest, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Use a wide hand position and shift toward one bent arm while the other extends. Keep motion pain-free.",
+  "prescription": "3 sets × 5–8 / side"
+ },
+ {
+  "id": "prone-y-raise",
+  "name": "Prone Y raise",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Lower traps",
+   "Rear delts",
+   "Upper back"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "45 sec",
+  "type": "row",
+  "description": "Targets Lower traps, Rear delts, Upper back. Use an appropriate load and pain-free range.",
+  "cue": "Lie face down and lift arms in a Y shape with thumbs up. Avoid arching the lower back.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "prone-w-raise",
+  "name": "Prone W raise",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Rhomboids",
+   "Rear delts",
+   "Upper back"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "45 sec",
+  "type": "row",
+  "description": "Targets Rhomboids, Rear delts, Upper back. Use an appropriate load and pain-free range.",
+  "cue": "Lie face down, bend elbows into a W and lift gently while drawing shoulder blades together.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "reverse-snow-angel",
+  "name": "Reverse snow angel",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Upper back",
+   "Rear delts",
+   "Lower traps"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "45 sec",
+  "type": "row",
+  "description": "Targets Upper back, Rear delts, Lower traps. Use an appropriate load and pain-free range.",
+  "cue": "Lie prone and sweep raised arms from hips toward overhead within a comfortable range.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "scapular-push-up",
+  "name": "Scapular push-up",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Serratus anterior",
+   "Shoulders"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "45 sec",
+  "type": "push",
+  "description": "Targets Serratus anterior, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Keep elbows straight and move only the shoulder blades apart and together in a plank.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "db-shoulder-press",
+  "name": "Dumbbell shoulder press",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Press from shoulder height without flaring ribs or arching the back.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "db-reverse-fly",
+  "name": "Dumbbell reverse fly",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Rear delts",
+   "Rhomboids",
+   "Upper back"
+  ],
+  "sets": "3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Rear delts, Rhomboids, Upper back. Use an appropriate load and pain-free range.",
+  "cue": "Hinge at hips and lift light weights out to the sides with softly bent elbows.",
+  "prescription": "3 sets × 12–20"
+ },
+ {
+  "id": "db-pullover",
+  "name": "Dumbbell pullover",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Lats",
+   "Chest"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "75 sec",
+  "type": "pull",
+  "description": "Targets Lats, Chest. Use an appropriate load and pain-free range.",
+  "cue": "Lie on the floor, hold one weight above chest and lower behind head only through a comfortable range.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "db-curl",
+  "name": "Dumbbell biceps curl",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Biceps",
+   "Forearms"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Biceps, Forearms. Use an appropriate load and pain-free range.",
+  "cue": "Keep elbows at sides and curl without swinging.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "db-reverse-curl",
+  "name": "Dumbbell reverse curl",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Forearms",
+   "Brachioradialis",
+   "Biceps"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Forearms, Brachioradialis, Biceps. Use an appropriate load and pain-free range.",
+  "cue": "Use palms-down grip and light weights. Keep wrists straight.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "db-wrist-curl",
+  "name": "Dumbbell wrist curl",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Forearms",
+   "Grip"
+  ],
+  "sets": "2–3",
+  "reps": "12–20",
+  "rest": "45 sec",
+  "type": "row",
+  "description": "Targets Forearms, Grip. Use an appropriate load and pain-free range.",
+  "cue": "Support forearms on thighs, palms up. Move wrists slowly with a light load.",
+  "prescription": "2–3 sets × 12–20"
+ },
+ {
+  "id": "db-wrist-extension",
+  "name": "Dumbbell wrist extension",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Forearms"
+  ],
+  "sets": "2–3",
+  "reps": "12–20",
+  "rest": "45 sec",
+  "type": "row",
+  "description": "Targets Forearms. Use an appropriate load and pain-free range.",
+  "cue": "Support forearms palms down and lift backs of hands with a very light weight.",
+  "prescription": "2–3 sets × 12–20"
+ },
+ {
+  "id": "farmer-carry",
+  "name": "Dumbbell farmer carry",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Forearms",
+   "Grip",
+   "Traps",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "30–45 sec",
+  "rest": "75 sec",
+  "type": "row",
+  "description": "Targets Forearms, Grip, Traps, Core. Use an appropriate load and pain-free range.",
+  "cue": "Walk on a clear level surface with weights at sides. Keep shoulders level and grip firm.",
+  "prescription": "3 sets × 30–45 sec"
+ },
+ {
+  "id": "db-triceps-extension",
+  "name": "Dumbbell overhead triceps extension",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "push",
+  "description": "Targets Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Hold one light dumbbell overhead with both hands. Bend elbows behind head and extend without arching.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "db-squeeze-press",
+  "name": "Dumbbell squeeze floor press",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Chest",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "75 sec",
+  "type": "push",
+  "description": "Targets Chest, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Lie on floor and gently press dumbbells together as you extend arms. Lower elbows softly.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "db-arnold-press",
+  "name": "Arnold press",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Rotate palms outward as you press overhead. Use controlled light loads and a pain-free range.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "db-bent-row",
+  "name": "Dumbbell bent-over row",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Lats",
+   "Rhomboids",
+   "Biceps"
+  ],
+  "sets": "3",
+  "reps": "8–15",
+  "rest": "90 sec",
+  "type": "row",
+  "description": "Targets Lats, Rhomboids, Biceps. Use an appropriate load and pain-free range.",
+  "cue": "Hinge with neutral back, pull elbows toward hips and lower slowly.",
+  "prescription": "3 sets × 8–15"
+ },
+ {
+  "id": "renegade-row",
+  "name": "Dumbbell renegade row",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Core",
+   "Lats",
+   "Obliques",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "6–10 / side",
+  "rest": "90 sec",
+  "type": "plank",
+  "description": "Targets Core, Lats, Obliques, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Use stable non-rolling dumbbells or keep supporting hand on floor. Row without rotating hips.",
+  "prescription": "3 sets × 6–10 / side"
+ },
+ {
+  "id": "db-dead-bug",
+  "name": "Dumbbell dead bug",
+  "category": "core",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Abs",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Abs, Core. Use an appropriate load and pain-free range.",
+  "cue": "Hold one light weight over chest. Lower opposite leg slowly and keep lower back gently supported.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "db-weighted-crunch",
+  "name": "Dumbbell weighted crunch",
+  "category": "core",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Abs"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Abs. Use an appropriate load and pain-free range.",
+  "cue": "Hold a light dumbbell against chest, curl ribs toward pelvis and lower slowly.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "db-suitcase-march",
+  "name": "Dumbbell suitcase march",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Obliques",
+   "Core",
+   "Grip"
+  ],
+  "sets": "3",
+  "reps": "30 sec / side",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Obliques, Core, Grip. Use an appropriate load and pain-free range.",
+  "cue": "Hold a weight on one side and march slowly without leaning. Switch hands.",
+  "prescription": "3 sets × 30 sec / side"
+ },
+ {
+  "id": "db-plank-drag",
+  "name": "Dumbbell plank drag",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Obliques",
+   "Abs",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "6–10 / side",
+  "rest": "75 sec",
+  "type": "plank",
+  "description": "Targets Obliques, Abs, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "In a wide-foot plank drag a light dumbbell across the floor with the opposite hand; resist rotation.",
+  "prescription": "3 sets × 6–10 / side"
+ },
+ {
+  "id": "db-overhead-march",
+  "name": "Single-arm overhead march",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Core",
+   "Obliques",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "20–30 sec / side",
+  "rest": "75 sec",
+  "type": "plank",
+  "description": "Targets Core, Obliques, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Hold a light weight overhead only if shoulder mobility allows. March slowly without leaning or flaring ribs.",
+  "prescription": "3 sets × 20–30 sec / side"
+ },
+ {
+  "id": "db-suitcase-carry",
+  "name": "Dumbbell suitcase carry",
+  "category": "core",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Obliques",
+   "Core",
+   "Grip"
+  ],
+  "sets": "3",
+  "reps": "30–45 sec / side",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Obliques, Core, Grip. Use an appropriate load and pain-free range.",
+  "cue": "Walk with one weight beside you and keep torso upright. Switch sides.",
+  "prescription": "3 sets × 30–45 sec / side"
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead bug",
+  "category": "core",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Abs",
+   "Core"
+  ],
+  "sets": "2–3",
+  "reps": "8–12 / side",
+  "rest": "45 sec",
+  "type": "plank",
+  "description": "Targets Abs, Core. Use an appropriate load and pain-free range.",
+  "cue": "Lie on back, extend opposite arm and leg without lifting lower back.",
+  "prescription": "2–3 sets × 8–12 / side"
+ },
+ {
+  "id": "side-plank",
+  "name": "Side plank",
+  "category": "core",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Obliques",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "20–40 sec / side",
+  "rest": "45 sec",
+  "type": "plank",
+  "description": "Targets Obliques, Core. Use an appropriate load and pain-free range.",
+  "cue": "Support on forearm with elbow under shoulder and hips lifted. Breathe normally.",
+  "prescription": "3 sets × 20–40 sec / side"
+ },
+ {
+  "id": "hollow-hold",
+  "name": "Hollow body hold",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Abs",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "15–30 sec",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Abs, Core. Use an appropriate load and pain-free range.",
+  "cue": "Flatten lower back against floor and extend limbs only as far as you can maintain control.",
+  "prescription": "3 sets × 15–30 sec"
+ },
+ {
+  "id": "bicycle-crunch",
+  "name": "Bicycle crunch",
+  "category": "core",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Abs",
+   "Obliques"
+  ],
+  "sets": "3",
+  "reps": "10–15 / side",
+  "rest": "45 sec",
+  "type": "plank",
+  "description": "Targets Abs, Obliques. Use an appropriate load and pain-free range.",
+  "cue": "Bring opposite shoulder toward knee without pulling the neck. Alternate slowly.",
+  "prescription": "3 sets × 10–15 / side"
+ },
+ {
+  "id": "bird-dog",
+  "name": "Bird dog",
+  "category": "core",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Core",
+   "Lower back",
+   "Glutes"
+  ],
+  "sets": "2–3",
+  "reps": "8–12 / side",
+  "rest": "45 sec",
+  "type": "plank",
+  "description": "Targets Core, Lower back, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "From hands and knees extend opposite arm and leg without twisting.",
+  "prescription": "2–3 sets × 8–12 / side"
+ },
+ {
+  "id": "plank-shoulder-tap",
+  "name": "Plank shoulder tap",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Core",
+   "Obliques",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Core, Obliques, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "From a wide-foot high plank touch opposite shoulder while keeping hips level.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "bodyweight-squat",
+  "name": "Bodyweight squat",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "2–3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Sit hips down between knees while keeping feet flat and knees tracking toes.",
+  "prescription": "2–3 sets × 12–20"
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute bridge",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "sets": "2–3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Glutes, Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Lie on back with bent knees and lift hips by squeezing glutes without arching.",
+  "prescription": "2–3 sets × 12–20"
+ },
+ {
+  "id": "single-leg-bridge",
+  "name": "Single-leg glute bridge",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "sets": "3",
+  "reps": "8–15 / side",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Glutes, Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Extend one leg and lift hips using the planted foot. Keep pelvis level.",
+  "prescription": "3 sets × 8–15 / side"
+ },
+ {
+  "id": "split-squat",
+  "name": "Bodyweight split squat",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "3",
+  "reps": "10–15 / side",
+  "rest": "75 sec",
+  "type": "lunge",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Stand in a split stance, lower both knees and rise through the front foot.",
+  "prescription": "3 sets × 10–15 / side"
+ },
+ {
+  "id": "assisted-single-leg-squat",
+  "name": "Assisted single-leg squat",
+  "category": "lower",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Quads",
+   "Glutes",
+   "Balance"
+  ],
+  "sets": "3",
+  "reps": "6–10 / side",
+  "rest": "90 sec",
+  "type": "squat",
+  "description": "Targets Quads, Glutes, Balance. Use an appropriate load and pain-free range.",
+  "cue": "Hold stable support and lower on one leg to a controllable depth. Avoid knee collapse.",
+  "prescription": "3 sets × 6–10 / side"
+ },
+ {
+  "id": "db-split-squat",
+  "name": "Dumbbell split squat",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "90 sec",
+  "type": "lunge",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Hold weights at sides and lower in a stable split stance with front foot flat.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "db-bulgarian-squat",
+  "name": "Dumbbell rear-foot-elevated split squat",
+  "category": "lower",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "120 sec",
+  "type": "lunge",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Rest rear foot on stable low support. Keep front foot planted and lower with balance.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "db-single-leg-rdl",
+  "name": "Dumbbell single-leg Romanian deadlift",
+  "category": "lower",
+  "level": "advanced",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Hamstrings",
+   "Glutes",
+   "Balance"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "90 sec",
+  "type": "deadlift",
+  "description": "Targets Hamstrings, Glutes, Balance. Use an appropriate load and pain-free range.",
+  "cue": "Hinge on one leg with slight knee bend and keep pelvis square. Use support if needed.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "db-calf-raise",
+  "name": "Dumbbell standing calf raise",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Calves"
+  ],
+  "sets": "2–3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Calves. Use an appropriate load and pain-free range.",
+  "cue": "Hold a light weight and use stable support for balance. Rise and lower heels slowly.",
+  "prescription": "2–3 sets × 12–20"
+ },
+ {
+  "id": "db-glute-bridge",
+  "name": "Dumbbell glute bridge",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "dumbbell",
+  "location": "home",
+  "muscle": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Glutes, Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Pad a light dumbbell across hips and hold it securely. Lift hips without arching.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "machine-chest-press",
+  "name": "Machine chest press",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Chest",
+   "Triceps",
+   "Front delts"
+  ],
+  "sets": "2–3",
+  "reps": "8–15",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Chest, Triceps, Front delts. Use an appropriate load and pain-free range.",
+  "cue": "Adjust seat so handles are at chest height. Press without locking elbows hard.",
+  "prescription": "2–3 sets × 8–15"
+ },
+ {
+  "id": "machine-pec-deck",
+  "name": "Pec deck fly",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Chest"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "push",
+  "description": "Targets Chest. Use an appropriate load and pain-free range.",
+  "cue": "Adjust seat and bring handles together with soft elbows. Avoid excessive shoulder stretch.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "machine-seated-row",
+  "name": "Seated cable row",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Lats",
+   "Rhomboids",
+   "Biceps"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "90 sec",
+  "type": "row",
+  "description": "Targets Lats, Rhomboids, Biceps. Use an appropriate load and pain-free range.",
+  "cue": "Keep torso steady and pull handle toward lower ribs. Return with control.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "cable-face-pull",
+  "name": "Cable face pull",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Rear delts",
+   "Upper back",
+   "Traps"
+  ],
+  "sets": "3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "pull",
+  "description": "Targets Rear delts, Upper back, Traps. Use an appropriate load and pain-free range.",
+  "cue": "Use a rope at face height and pull toward forehead with controlled elbows.",
+  "prescription": "3 sets × 12–20"
+ },
+ {
+  "id": "cable-triceps-pushdown",
+  "name": "Cable triceps pushdown",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Triceps"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "push",
+  "description": "Targets Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Keep upper arms still and extend elbows down without leaning.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "cable-curl",
+  "name": "Cable biceps curl",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Biceps",
+   "Forearms"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Biceps, Forearms. Use an appropriate load and pain-free range.",
+  "cue": "Keep elbows by sides and curl without using body momentum.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "cable-lateral-raise",
+  "name": "Single-arm cable lateral raise",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Side delts",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "12–20 / side",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Side delts, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Use a low pulley and raise arm to shoulder height with soft elbow.",
+  "prescription": "3 sets × 12–20 / side"
+ },
+ {
+  "id": "cable-crossover",
+  "name": "Cable chest fly",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Chest"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "75 sec",
+  "type": "push",
+  "description": "Targets Chest. Use an appropriate load and pain-free range.",
+  "cue": "Use a stable split stance and bring handles together in an arc without excessive shoulder extension.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "machine-shoulder-press",
+  "name": "Machine shoulder press",
+  "category": "upper",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "sets": "2–3",
+  "reps": "8–12",
+  "rest": "90 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Set seat height so handles start comfortably near shoulders. Press smoothly.",
+  "prescription": "2–3 sets × 8–12"
+ },
+ {
+  "id": "machine-reverse-fly",
+  "name": "Reverse pec deck",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Rear delts",
+   "Rhomboids"
+  ],
+  "sets": "3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "row",
+  "description": "Targets Rear delts, Rhomboids. Use an appropriate load and pain-free range.",
+  "cue": "Face the pad and open arms sideways without shrugging.",
+  "prescription": "3 sets × 12–20"
+ },
+ {
+  "id": "machine-assisted-pullup",
+  "name": "Assisted pull-up",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Lats",
+   "Biceps",
+   "Upper back"
+  ],
+  "sets": "3",
+  "reps": "6–12",
+  "rest": "90 sec",
+  "type": "pull",
+  "description": "Targets Lats, Biceps, Upper back. Use an appropriate load and pain-free range.",
+  "cue": "Select sufficient assistance and pull elbows down. Lower slowly.",
+  "prescription": "3 sets × 6–12"
+ },
+ {
+  "id": "barbell-row",
+  "name": "Barbell bent-over row",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Lats",
+   "Rhomboids",
+   "Biceps"
+  ],
+  "sets": "3",
+  "reps": "6–12",
+  "rest": "120 sec",
+  "type": "row",
+  "description": "Targets Lats, Rhomboids, Biceps. Use an appropriate load and pain-free range.",
+  "cue": "Hinge at hips with neutral spine. Pull bar toward lower ribs without jerking.",
+  "prescription": "3 sets × 6–12"
+ },
+ {
+  "id": "barbell-incline-press",
+  "name": "Incline barbell bench press",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Upper chest",
+   "Front delts",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "120 sec",
+  "type": "push",
+  "description": "Targets Upper chest, Front delts, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Use a low incline and safeties or spotter. Lower bar under control toward upper chest.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "barbell-overhead-press",
+  "name": "Standing barbell overhead press",
+  "category": "upper",
+  "level": "advanced",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "sets": "3",
+  "reps": "6–10",
+  "rest": "120 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Triceps. Use an appropriate load and pain-free range.",
+  "cue": "Brace trunk and press bar overhead without leaning back. Start with a light bar.",
+  "prescription": "3 sets × 6–10"
+ },
+ {
+  "id": "barbell-curl",
+  "name": "Barbell biceps curl",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Biceps",
+   "Forearms"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "75 sec",
+  "type": "row",
+  "description": "Targets Biceps, Forearms. Use an appropriate load and pain-free range.",
+  "cue": "Keep elbows still and wrists neutral while curling.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "barbell-shrug",
+  "name": "Barbell shrug",
+  "category": "upper",
+  "level": "intermediate",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Upper traps",
+   "Grip"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "90 sec",
+  "type": "row",
+  "description": "Targets Upper traps, Grip. Use an appropriate load and pain-free range.",
+  "cue": "Lift shoulders straight up and lower without rolling.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "leg-press",
+  "name": "Leg press",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "90 sec",
+  "type": "squat",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Set safety stops, keep pelvis on pad and lower only as far as back remains supported.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "leg-extension",
+  "name": "Leg extension",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Quads"
+  ],
+  "sets": "2–3",
+  "reps": "12–15",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Quads. Use an appropriate load and pain-free range.",
+  "cue": "Align knee with machine pivot and extend slowly without kicking.",
+  "prescription": "2–3 sets × 12–15"
+ },
+ {
+  "id": "seated-leg-curl",
+  "name": "Seated leg curl",
+  "category": "lower",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Hamstrings"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "deadlift",
+  "description": "Targets Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Align knee with pivot and curl heels down against resistance.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "lying-leg-curl",
+  "name": "Lying leg curl",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Hamstrings"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "deadlift",
+  "description": "Targets Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Keep hips on pad and curl heels toward glutes without arching.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "machine-calf-raise",
+  "name": "Machine calf raise",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Calves"
+  ],
+  "sets": "3",
+  "reps": "12–20",
+  "rest": "60 sec",
+  "type": "squat",
+  "description": "Targets Calves. Use an appropriate load and pain-free range.",
+  "cue": "Use stable foot placement and move ankles through a controlled range.",
+  "prescription": "3 sets × 12–20"
+ },
+ {
+  "id": "hack-squat",
+  "name": "Hack squat",
+  "category": "lower",
+  "level": "advanced",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Quads",
+   "Glutes"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "120 sec",
+  "type": "squat",
+  "description": "Targets Quads, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Set safety stops, keep back on pad and descend with knees tracking toes.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "barbell-squat",
+  "name": "Barbell back squat",
+  "category": "lower",
+  "level": "advanced",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Quads",
+   "Glutes",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "6–10",
+  "rest": "150 sec",
+  "type": "squat",
+  "description": "Targets Quads, Glutes, Core. Use an appropriate load and pain-free range.",
+  "cue": "Use rack safeties and learn with light weight. Brace and keep feet planted throughout.",
+  "prescription": "3 sets × 6–10"
+ },
+ {
+  "id": "barbell-rdl",
+  "name": "Barbell Romanian deadlift",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Hamstrings",
+   "Glutes",
+   "Back"
+  ],
+  "sets": "3",
+  "reps": "8–12",
+  "rest": "120 sec",
+  "type": "deadlift",
+  "description": "Targets Hamstrings, Glutes, Back. Use an appropriate load and pain-free range.",
+  "cue": "Push hips back with soft knees and bar close to legs. Stop before back rounds.",
+  "prescription": "3 sets × 8–12"
+ },
+ {
+  "id": "barbell-hip-thrust",
+  "name": "Barbell hip thrust",
+  "category": "lower",
+  "level": "intermediate",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "sets": "3",
+  "reps": "8–15",
+  "rest": "90 sec",
+  "type": "squat",
+  "description": "Targets Glutes, Hamstrings. Use an appropriate load and pain-free range.",
+  "cue": "Use a secured bench and pad the bar. Lift hips with ribs down, not by arching back.",
+  "prescription": "3 sets × 8–15"
+ },
+ {
+  "id": "cable-crunch",
+  "name": "Kneeling cable crunch",
+  "category": "core",
+  "level": "intermediate",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Abs"
+  ],
+  "sets": "3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Abs. Use an appropriate load and pain-free range.",
+  "cue": "Kneel under high pulley and curl ribs toward pelvis. Avoid pulling with arms.",
+  "prescription": "3 sets × 10–15"
+ },
+ {
+  "id": "cable-pallof",
+  "name": "Cable Pallof press",
+  "category": "core",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Core",
+   "Obliques"
+  ],
+  "sets": "2–3",
+  "reps": "10–12 / side",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Core, Obliques. Use an appropriate load and pain-free range.",
+  "cue": "Stand side-on to pulley and press handle forward without torso rotation.",
+  "prescription": "2–3 sets × 10–12 / side"
+ },
+ {
+  "id": "cable-woodchop",
+  "name": "Cable woodchop",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Obliques",
+   "Core"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "75 sec",
+  "type": "plank",
+  "description": "Targets Obliques, Core. Use an appropriate load and pain-free range.",
+  "cue": "Use light resistance and controlled rotation through hips and torso. Avoid jerking.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "machine-ab-crunch",
+  "name": "Abdominal crunch machine",
+  "category": "core",
+  "level": "beginner",
+  "equipment": "machine",
+  "location": "gym",
+  "muscle": [
+   "Abs"
+  ],
+  "sets": "2–3",
+  "reps": "10–15",
+  "rest": "60 sec",
+  "type": "plank",
+  "description": "Targets Abs. Use an appropriate load and pain-free range.",
+  "cue": "Adjust seat and curl torso slowly without forcing neck.",
+  "prescription": "2–3 sets × 10–15"
+ },
+ {
+  "id": "barbell-landmine-rotation",
+  "name": "Landmine rotation",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Obliques",
+   "Core",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "8–12 / side",
+  "rest": "90 sec",
+  "type": "plank",
+  "description": "Targets Obliques, Core, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Use a securely anchored landmine and light load. Pivot feet and hips together without twisting knees.",
+  "prescription": "3 sets × 8–12 / side"
+ },
+ {
+  "id": "barbell-rollout",
+  "name": "Barbell rollout",
+  "category": "core",
+  "level": "advanced",
+  "equipment": "barbell",
+  "location": "gym",
+  "muscle": [
+   "Abs",
+   "Core",
+   "Shoulders"
+  ],
+  "sets": "3",
+  "reps": "5–10",
+  "rest": "90 sec",
+  "type": "plank",
+  "description": "Targets Abs, Core, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Kneel on a mat with a bar that rolls freely. Extend only as far as you can resist lower-back arching.",
+  "prescription": "3 sets × 5–10"
+ },
+ {
+  "id": "cat-cow",
+  "name": "Cat-cow",
+  "category": "mobility",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Spine",
+   "Back"
+  ],
+  "sets": "2",
+  "reps": "8–12",
+  "rest": "30 sec",
+  "type": "plank",
+  "description": "Targets Spine, Back. Use an appropriate load and pain-free range.",
+  "cue": "On hands and knees alternate gentle spinal rounding and extension without pain.",
+  "prescription": "2 sets × 8–12"
+ },
+ {
+  "id": "thoracic-rotation",
+  "name": "Side-lying thoracic rotation",
+  "category": "mobility",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Upper back",
+   "Shoulders"
+  ],
+  "sets": "2",
+  "reps": "8–10 / side",
+  "rest": "30 sec",
+  "type": "row",
+  "description": "Targets Upper back, Shoulders. Use an appropriate load and pain-free range.",
+  "cue": "Lie on side with bent knees and open upper arm toward opposite side within comfort.",
+  "prescription": "2 sets × 8–10 / side"
+ },
+ {
+  "id": "ankle-mobility",
+  "name": "Ankle knee-to-wall mobility",
+  "category": "mobility",
+  "level": "beginner",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Ankles",
+   "Calves"
+  ],
+  "sets": "2",
+  "reps": "8–12 / side",
+  "rest": "30 sec",
+  "type": "lunge",
+  "description": "Targets Ankles, Calves. Use an appropriate load and pain-free range.",
+  "cue": "Keep heel down and move knee toward wall in line with toes.",
+  "prescription": "2 sets × 8–12 / side"
+ },
+ {
+  "id": "wall-slide",
+  "name": "Wall slide",
+  "category": "mobility",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Shoulders",
+   "Upper back"
+  ],
+  "sets": "2",
+  "reps": "10–12",
+  "rest": "30 sec",
+  "type": "push",
+  "description": "Targets Shoulders, Upper back. Use an appropriate load and pain-free range.",
+  "cue": "Stand at wall and slide arms overhead without excessive lower-back arch.",
+  "prescription": "2 sets × 10–12"
+ },
+ {
+  "id": "hip-90-90",
+  "name": "90/90 hip switch",
+  "category": "mobility",
+  "level": "intermediate",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Hips",
+   "Glutes"
+  ],
+  "sets": "2",
+  "reps": "8–10 / side",
+  "rest": "30 sec",
+  "type": "lunge",
+  "description": "Targets Hips, Glutes. Use an appropriate load and pain-free range.",
+  "cue": "Sit with knees bent and rotate legs side to side within pain-free range.",
+  "prescription": "2 sets × 8–10 / side"
+ },
+ {
+  "id": "deep-squat-mobility",
+  "name": "Supported deep squat hold",
+  "category": "mobility",
+  "level": "advanced",
+  "equipment": "bodyweight",
+  "location": "home",
+  "muscle": [
+   "Hips",
+   "Ankles",
+   "Quads"
+  ],
+  "sets": "2",
+  "reps": "20–30 sec",
+  "rest": "45 sec",
+  "type": "squat",
+  "description": "Targets Hips, Ankles, Quads. Use an appropriate load and pain-free range.",
+  "cue": "Hold stable support and descend to a comfortable depth with heels grounded. Do not force range.",
+  "prescription": "2 sets × 20–30 sec"
+ }
+]);
+
 const sessionKey = 'kinetiq-sessions-v1';
 function loadSessions() {
   try {
@@ -50,27 +1610,33 @@ function setView(view) {
 }
 
 function resetExerciseFilters(){
- state.search='';state.category='all';state.level='all';state.equipment='all';state.location='all';
+ state.search='';state.muscle='all';if($('#muscleFilter'))$('#muscleFilter').value='all';state.category='all';state.level='all';state.equipment='all';state.location='all';
  $('#exerciseSearch').value='';for(const id of ['#levelFilter','#equipmentFilter','#locationFilter'])$(id).value='all';
  $$('.category-tab').forEach(t=>t.classList.toggle('active',t.dataset.category==='all'));renderExercises();
+}
+function initMuscleFilter(){
+ const row=$('.filter-row');if(!row||$('#muscleFilter'))return;
+ const wrap=document.createElement('div');wrap.className='select-wrap';wrap.innerHTML='<label for="muscleFilter">Muscle</label><select id="muscleFilter"><option value="all">All muscles</option>'+[['chest','Chest'],['shoulder','Shoulders'],['delts','Delts'],['lats','Lats'],['back','Back'],['rhomboids','Shoulder blades'],['traps','Traps'],['neck','Neck'],['biceps','Biceps'],['triceps','Triceps'],['forearms','Forearms'],['grip','Grip'],['abs','Abs'],['core','Core'],['obliques','Obliques'],['quads','Quads'],['hamstrings','Hamstrings'],['glutes','Glutes'],['calves','Calves']].map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select>';
+ row.append(wrap);$('#muscleFilter').addEventListener('change',e=>{state.muscle=e.target.value;renderExercises()});
 }
 function renderExercises() {
   const grid = $('#exerciseGrid');
   if (!grid) return;
   $$('.category-tab').forEach(tab => {
-    const count = tab.dataset.category === 'all' ? exercises.length : exercises.filter(ex => ex.category === tab.dataset.category).length;
+    const count = exercises.filter(ex => (tab.dataset.category==='all'||ex.category===tab.dataset.category) && (state.level==='all'||ex.level===state.level) && (state.equipment==='all'||ex.equipment===state.equipment) && (state.location==='all'||ex.location===state.location||(state.location==='gym'&&ex.location==='home')) && (!state.muscle||state.muscle==='all'||ex.muscle.some(m=>m.toLowerCase().includes(state.muscle))) && state.search.trim().toLowerCase().split(/\s+/).every(term=>(ex.name+' '+ex.muscle.join(' ')+' '+ex.category+' '+ex.equipment).toLowerCase().includes(term))).length;
     const label = $('span', tab);
     if (label) label.textContent = count;
   });
   const navCount = $('.nav-count');
   if (navCount) navCount.textContent = exercises.length;
   const filtered = exercises.filter(ex => {
-    const matchesSearch = !state.search || `${ex.name} ${ex.muscle.join(' ')}`.toLowerCase().includes(state.search.toLowerCase());
+    const matchesSearch = state.search.trim().toLowerCase().split(/\s+/).every(term => (ex.name+' '+ex.muscle.join(' ')+' '+ex.category+' '+ex.equipment).toLowerCase().includes(term));
     const matchesCategory = state.category === 'all' || ex.category === state.category;
     const matchesLevel = state.level === 'all' || ex.level === state.level;
     const matchesEquipment = state.equipment === 'all' || ex.equipment === state.equipment;
-    const matchesLocation = state.location === 'all' || ex.location === state.location;
-    return matchesSearch && matchesCategory && matchesLevel && matchesEquipment && matchesLocation;
+    const matchesLocation = state.location === 'all' || ex.location === state.location || (state.location === 'gym' && ex.location === 'home');
+    const matchesMuscle=!state.muscle||state.muscle==='all'||ex.muscle.some(m=>m.toLowerCase().includes(state.muscle));
+    return matchesSearch && matchesCategory && matchesLevel && matchesEquipment && matchesLocation && matchesMuscle;
   });
   if (!filtered.length) { grid.innerHTML = `<div class="empty-state"><strong>No matching exercises</strong><span>Try another search or clear your filters.</span><button type="button" class="primary-btn" id="resetExerciseFilters">Reset filters</button></div>`; $('#resetExerciseFilters').onclick=resetExerciseFilters; return; }
   grid.innerHTML = filtered.map(ex => `
@@ -217,16 +1783,17 @@ function openWorkoutTimer() {
 function initRoutineBuilder(){
  const level=$('#routineLevel'),mode=$('#routineMode'),target=$('#routineDays');if(!level||!mode||!target)return;
  const catalog={
- bodyweight:{upper:['push-up','front-plank','shoulder-circles'],lower:['reverse-lunge','calf-raise','reverse-crunch'],full:['push-up','reverse-lunge','front-plank','calf-raise'],recovery:['shoulder-circles','hip-flexor-stretch']},
+ bodyweight:{upper:['push-up','pike-push-up','prone-w-raise','reverse-snow-angel'],lower:['split-squat','glute-bridge','calf-raise','reverse-crunch'],full:['bodyweight-squat','push-up','glute-bridge','bird-dog','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']},
  dumbbell:{upper:['floor-press','one-arm-row','lateral-raise','hammer-curl','dumbbell-shrug'],lower:['goblet-squat','romanian-deadlift','calf-raise','reverse-crunch'],full:['goblet-squat','floor-press','one-arm-row','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']},
- gym:{upper:['barbell-bench','lat-pulldown','one-arm-row','lateral-raise','hammer-curl'],lower:['goblet-squat','romanian-deadlift','calf-raise','reverse-crunch'],full:['goblet-squat','floor-press','lat-pulldown','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']}
+ gym:{upper:['machine-chest-press','lat-pulldown','machine-seated-row','lateral-raise','hammer-curl','cable-triceps-pushdown'],lower:['leg-press','seated-leg-curl','machine-calf-raise','cable-crunch'],full:['leg-press','machine-chest-press','machine-seated-row','seated-leg-curl','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']}
  };
  function render(){
  const type=mode.value,lv=level.value,c=catalog[type];if(!c)return;
- const upper=lv==='beginner'&&type==='gym'?catalog.dumbbell.upper:c.upper;
- const days=lv==='beginner'?[['Monday','Full body',c.full],['Tuesday','Mobility',c.recovery],['Thursday','Full body',c.full],['Friday','Mobility',c.recovery],['Saturday','Full body',c.full]]:[['Monday','Upper body',upper],['Tuesday','Lower body',c.lower],['Thursday','Upper body',upper],['Friday','Lower body',c.lower],['Saturday','Full body',c.full]];
+ const upper=lv==='advanced'?(type==='dumbbell'?['floor-press','db-bent-row','db-arnold-press','db-reverse-fly','farmer-carry']:type==='gym'?['barbell-incline-press','barbell-row','lat-pulldown','cable-lateral-raise','cable-face-pull']:['archer-push-up','pike-push-up','prone-w-raise','reverse-snow-angel']):c.upper;
+ const lower=lv==='advanced'?(type==='dumbbell'?['db-bulgarian-squat','db-single-leg-rdl','db-calf-raise','db-plank-drag']:type==='gym'?['barbell-squat','barbell-rdl','machine-calf-raise','cable-woodchop']:['assisted-single-leg-squat','single-leg-bridge','calf-raise','hollow-hold']):c.lower;
+ const days=lv==='beginner'?[['Monday','Full body',c.full],['Tuesday','Mobility',c.recovery],['Thursday','Full body',c.full],['Friday','Mobility',c.recovery],['Saturday','Full body',c.full]]:[['Monday','Upper body',upper],['Tuesday','Lower body',lower],['Thursday','Upper body',upper],['Friday','Lower body',lower],['Saturday','Full body',c.full]];
  const bodyweightNote=type==='bodyweight'?' No-equipment training has limited pulling resistance for back and forearm growth.':'';
- const sets=lv==='beginner'?2:lv==='intermediate'?3:4;
+ const sets=lv==='beginner'?2:3;
  target.innerHTML='<p>Warm up 5 minutes. Finish with 2–3 minutes of easy movement. Use controlled form; stop with 1–3 good reps remaining. Rest days: Wednesday & Sunday.'+bodyweightNote+'</p>'+days.map(([day,title,ids])=>{
  const recovery=title==='Mobility';const rows=ids.map(id=>{const ex=exercises.find(e=>e.id===id);if(!ex)return '';const n=recovery?2:sets;return '<div class="routine-ex"><strong>'+ex.name+'</strong><small>'+n+' × '+ex.reps+' · rest '+ex.rest+'</small><button type="button" data-routine-ex="'+ex.id+'">View form ↗</button></div>'}).join('');
  return '<article class="routine-day"><h3>'+day+' · '+title+'</h3>'+rows+'<button type="button" class="primary-btn" data-routine-day="'+day+' '+title+'">Start session timer</button></article>';
@@ -240,7 +1807,7 @@ function initRoutineBuilder(){
 const todayLabel = $('#todayLabel');
 if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
 try{bindEvents();}catch(e){console.error('Navigation initialization failed',e);}
-try{resetExerciseFilters();}catch(e){console.error('Exercise library initialization failed',e);}
+try{initMuscleFilter();resetExerciseFilters();}catch(e){console.error('Exercise library initialization failed',e);}
 try{renderProgress();}catch(e){console.error('Progress initialization failed',e);}
 try{initRoutineBuilder();}catch(e){console.error('Workout plan initialization failed',e);}
 try{installIntegration();}catch(e){console.error('Account initialization failed',e);const n=document.getElementById('authMessage');if(n)n.textContent='Account initialization failed. Please reload the app or contact support.';}
