@@ -213,9 +213,34 @@ function openWorkoutTimer() {
  try{if(seconds>0){const entry={date:new Date().toISOString(),seconds};if(owner){const saved=await saveCloudSession(entry,owner);$('#toastText').textContent=saved?'Session saved to your cloud account.':'Cloud save failed. Session was not saved.';}else{state.sessions.push({plan,seconds,endedAt:entry.date});localStorage.setItem(sessionKey,JSON.stringify(state.sessions));renderProgress();$('#toastText').textContent='Guest session saved on this device.';}}else{$('#toastText').textContent='Session ended.';}}catch{$('#toastText').textContent='Session could not be saved.';}finally{$('#toastStart').disabled=false;$('#toastStart').textContent='Done';$('#toastStart').onclick=hideToast;}};
 }
 
+
+function initRoutineBuilder(){
+ const level=$('#routineLevel'),mode=$('#routineMode'),target=$('#routineDays');if(!level||!mode||!target)return;
+ const catalog={
+ bodyweight:{upper:['push-up','front-plank','shoulder-circles'],lower:['reverse-lunge','calf-raise','reverse-crunch'],full:['push-up','reverse-lunge','front-plank','calf-raise'],recovery:['shoulder-circles','hip-flexor-stretch']},
+ dumbbell:{upper:['floor-press','one-arm-row','lateral-raise','hammer-curl','dumbbell-shrug'],lower:['goblet-squat','romanian-deadlift','calf-raise','reverse-crunch'],full:['goblet-squat','floor-press','one-arm-row','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']},
+ gym:{upper:['barbell-bench','lat-pulldown','one-arm-row','lateral-raise','hammer-curl'],lower:['goblet-squat','romanian-deadlift','calf-raise','reverse-crunch'],full:['goblet-squat','floor-press','lat-pulldown','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']}
+ };
+ function render(){
+ const type=mode.value,lv=level.value,c=catalog[type];if(!c)return;
+ const upper=lv==='beginner'&&type==='gym'?catalog.dumbbell.upper:c.upper;
+ const days=lv==='beginner'?[['Monday','Full body',c.full],['Tuesday','Mobility',c.recovery],['Thursday','Full body',c.full],['Friday','Mobility',c.recovery],['Saturday','Full body',c.full]]:[['Monday','Upper body',upper],['Tuesday','Lower body',c.lower],['Thursday','Upper body',upper],['Friday','Lower body',c.lower],['Saturday','Full body',c.full]];
+ const bodyweightNote=type==='bodyweight'?' No-equipment training has limited pulling resistance for back and forearm growth.':'';
+ const sets=lv==='beginner'?2:lv==='intermediate'?3:4;
+ target.innerHTML='<p>Warm up 5 minutes. Finish with 2–3 minutes of easy movement. Use controlled form; stop with 1–3 good reps remaining. Rest days: Wednesday & Sunday.'+bodyweightNote+'</p>'+days.map(([day,title,ids])=>{
+ const recovery=title==='Mobility';const rows=ids.map(id=>{const ex=exercises.find(e=>e.id===id);if(!ex)return '';const n=recovery?2:sets;return '<div class="routine-ex"><strong>'+ex.name+'</strong><small>'+n+' × '+ex.reps+' · rest '+ex.rest+'</small><button type="button" data-routine-ex="'+ex.id+'">View form ↗</button></div>'}).join('');
+ return '<article class="routine-day"><h3>'+day+' · '+title+'</h3>'+rows+'<button type="button" class="primary-btn" data-routine-day="'+day+' '+title+'">Start session timer</button></article>';
+ }).join('');
+ target.querySelectorAll('[data-routine-ex]').forEach(b=>b.onclick=()=>openExercise(b.dataset.routineEx));
+ target.querySelectorAll('[data-routine-day]').forEach(b=>b.onclick=()=>showToast(b.dataset.routineDay));
+ }
+ level.addEventListener('change',render);mode.addEventListener('change',render);render();
+}
+
 const todayLabel = $('#todayLabel');
 if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
 try{bindEvents();}catch(e){console.error('Navigation initialization failed',e);}
 try{resetExerciseFilters();}catch(e){console.error('Exercise library initialization failed',e);}
 try{renderProgress();}catch(e){console.error('Progress initialization failed',e);}
+try{initRoutineBuilder();}catch(e){console.error('Workout plan initialization failed',e);}
 try{installIntegration();}catch(e){console.error('Account initialization failed',e);const n=document.getElementById('authMessage');if(n)n.textContent='Account initialization failed. Please reload the app or contact support.';}
