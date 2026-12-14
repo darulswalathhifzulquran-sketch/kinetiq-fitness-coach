@@ -169,7 +169,8 @@ function bindEvents() {
   $('.drawer-close').addEventListener('click', closeTrainer);
   $('#trainerDrawer').addEventListener('click', e => { if (e.target === $('#trainerDrawer')) closeTrainer(); });
   $('#toastClose').addEventListener('click', hideToast);
-  $$('.top-avatar, .more-btn').forEach(button => button.addEventListener('click', () => setView('settings')));
+  $('.more-btn').forEach(button => button.addEventListener('click', () => setView('settings')));
+ $('.notification-btn')?.addEventListener('click',()=>{const panel=document.getElementById('kinetiqNotifications');if(panel){panel.remove();return;}const box=document.createElement('div');box.id='kinetiqNotifications';box.setAttribute('role','status');box.textContent='No new notifications.';Object.assign(box.style,{position:'fixed',top:'64px',right:'16px',padding:'16px',background:'#1d2024',color:'#f3f1ed',border:'1px solid #404646',borderRadius:'10px',zIndex:'50'});document.body.append(box);setTimeout(()=>box.remove(),5000);});
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeTrainer(); hideToast(); } });
   $('#exerciseSearch').addEventListener('input', e => { state.search = e.target.value; renderExercises(); });
   $('#levelFilter').addEventListener('change', e => { state.level = e.target.value; renderExercises(); });
@@ -209,4 +210,7 @@ function openWorkoutTimer() {
 
 const todayLabel = $('#todayLabel');
 if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
-renderExercises(); renderProgress(); bindEvents(); installIntegration();
+bindEvents();
+try{renderExercises();}catch(e){console.error('Exercise library initialization failed',e);}
+try{renderProgress();}catch(e){console.error('Progress initialization failed',e);}
+try{installIntegration();}catch(e){console.error('Account initialization failed',e);const n=document.getElementById('authMessage');if(n)n.textContent='Account initialization failed. Please reload the app or contact support.';}
