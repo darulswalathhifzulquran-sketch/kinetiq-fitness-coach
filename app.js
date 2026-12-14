@@ -49,6 +49,11 @@ function setView(view) {
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 
+function resetExerciseFilters(){
+ state.search='';state.category='all';state.level='all';state.equipment='all';state.location='all';
+ $('#exerciseSearch').value='';for(const id of ['#levelFilter','#equipmentFilter','#locationFilter'])$(id).value='all';
+ $$('.category-tab').forEach(t=>t.classList.toggle('active',t.dataset.category==='all'));renderExercises();
+}
 function renderExercises() {
   const grid = $('#exerciseGrid');
   if (!grid) return;
@@ -67,13 +72,13 @@ function renderExercises() {
     const matchesLocation = state.location === 'all' || ex.location === state.location;
     return matchesSearch && matchesCategory && matchesLevel && matchesEquipment && matchesLocation;
   });
-  if (!filtered.length) { grid.innerHTML = `<div class="empty-state"><strong>No exercises found</strong><span>Try another search or loosen one filter.</span></div>`; return; }
+  if (!filtered.length) { grid.innerHTML = `<div class="empty-state"><strong>No matching exercises</strong><span>Try another search or clear your filters.</span><button type="button" class="primary-btn" id="resetExerciseFilters">Reset filters</button></div>`; $('#resetExerciseFilters').onclick=resetExerciseFilters; return; }
   grid.innerHTML = filtered.map(ex => `
     <article class="exercise-card" data-id="${ex.id}">
       <div class="exercise-thumb"><div class="thumb-grid"></div><span class="thumb-tag">${ex.level.toUpperCase()}</span><div class="thumb-person ${ex.type}"></div>${ex.equipment !== 'bodyweight' ? '<span class="tiny-equipment"></span>' : ''}</div>
       <div class="exercise-body"><h3>${ex.name}</h3><p>${ex.prescription} · ${ex.location === 'home' ? 'At home' : 'At gym'}</p><div class="exercise-foot"><div class="exercise-targets">${ex.muscle.slice(0,2).map(m => `<span>${m}</span>`).join('')}</div><button class="view-exercise" data-exercise="${ex.id}">View form ↗</button></div></div>
     </article>`).join('');
-  $('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise))); decorateCards();
+  $$('.view-exercise').forEach(btn => btn.addEventListener('click', () => openExercise(btn.dataset.exercise))); decorateCards();
 }
 
 function openExercise(id) {
@@ -169,7 +174,7 @@ function bindEvents() {
   $('.drawer-close').addEventListener('click', closeTrainer);
   $('#trainerDrawer').addEventListener('click', e => { if (e.target === $('#trainerDrawer')) closeTrainer(); });
   $('#toastClose').addEventListener('click', hideToast);
-  $('.more-btn').forEach(button => button.addEventListener('click', () => setView('settings')));
+  $$('.more-btn').forEach(button => button.addEventListener('click', () => setView('settings')));
  $('.notification-btn')?.addEventListener('click',()=>{const panel=document.getElementById('kinetiqNotifications');if(panel){panel.remove();return;}const box=document.createElement('div');box.id='kinetiqNotifications';box.setAttribute('role','status');box.textContent='No new notifications.';Object.assign(box.style,{position:'fixed',top:'64px',right:'16px',padding:'16px',background:'#1d2024',color:'#f3f1ed',border:'1px solid #404646',borderRadius:'10px',zIndex:'50'});document.body.append(box);setTimeout(()=>box.remove(),5000);});
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeTrainer(); hideToast(); } });
   $('#exerciseSearch').addEventListener('input', e => { state.search = e.target.value; renderExercises(); });
@@ -210,7 +215,7 @@ function openWorkoutTimer() {
 
 const todayLabel = $('#todayLabel');
 if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date()).toUpperCase();
-bindEvents();
-try{renderExercises();}catch(e){console.error('Exercise library initialization failed',e);}
+try{bindEvents();}catch(e){console.error('Navigation initialization failed',e);}
+try{resetExerciseFilters();}catch(e){console.error('Exercise library initialization failed',e);}
 try{renderProgress();}catch(e){console.error('Progress initialization failed',e);}
 try{installIntegration();}catch(e){console.error('Account initialization failed',e);const n=document.getElementById('authMessage');if(n)n.textContent='Account initialization failed. Please reload the app or contact support.';}
