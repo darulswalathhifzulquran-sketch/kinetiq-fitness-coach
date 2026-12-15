@@ -316,6 +316,76 @@ const media={
 };
 Object.assign(media,{"plank-shoulder-tap":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/plank-shoulder-tap/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/plank-shoulder-tap/end.webp","synthetic":true},"db-suitcase-carry":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/suitcase-carry/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/suitcase-carry/end.webp","synthetic":true},"barbell-landmine-rotation":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/landmine-rotation/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/landmine-rotation/end.webp","synthetic":true},"wall-slide":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/wall-slides/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/wall-slides/end.webp","synthetic":true},"scapular-push-up":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/scap-push-ups/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/scap-push-ups/end.webp","synthetic":true},"cable-woodchop":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/cable-woodchopper/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/cable-woodchopper/end.webp","synthetic":true}});
 Object.assign(media,{"assisted-single-leg-squat":{start:"https://raw.githubusercontent.com/AlexMollard/Open-Exercise-Art/0f11ea4680746970e58b83448cdcdb64e4fc2793/png/supported-pistol-squat.png",peak:null,synthetic:true},"db-glute-bridge":{start:"https://raw.githubusercontent.com/AlexMollard/Open-Exercise-Art/0f11ea4680746970e58b83448cdcdb64e4fc2793/png/dumbbell-glute-bridge.png",peak:null,synthetic:true}});
+function makeLocalDemos(){
+ // Coordinates are projected instructional poses, not anatomical motion capture.
+ // h=head; s=shoulders, e=elbows, w=hands, p=hips, k=knees, a=ankles, f=toes; each pair is far/near.
+ const P=(h,s,e,w,p,k,a,f)=>({h,s,e,w,p,k,a,f});
+ const B=(x,y)=>[x,y];
+ const flat=(h,s,e,w,p,k,a,f)=>P(h,[s,s],e,w,[p,p],k,a,f);
+ const standing=(s,e,w,k,a,f,h=[180,45],p=[[167,130],[193,130]])=>P(h,s,e,w,p,k,a,f);
+ const sf=[[157,76],[203,76]],ef=[[154,111],[206,111]],wf=[[154,140],[206,140]],kf=[[167,174],[193,174]],af=[[165,220],[195,220]],ff=[[151,225],[210,225]];
+ const proneBase={h:[180,49],s:[[157,75],[203,75]],p:[[166,137],[194,137]],k:[[167,174],[193,174]],a:[[165,213],[195,213]],f:[[160,223],[200,223]]};
+ const prone=(e,w)=>({...proneBase,e,w});
+ const proneSide=(lift,shape)=>P([76,186],[[100,190],[105,181]],[[shape===0?75:104,182-lift],[shape===0?80:114,181-lift]],[[shape===0?35:74,182-lift],[shape===0?42:77,181-lift]],[[190,193],[195,184]],[[242,196],[247,190]],[[292,199],[297,193]],[[311,207],[316,201]]);
+ const crunch=(h,s,e,w)=>flat(h,s,e,w,[173,200],[[227,158],[235,151]],[[276,204],[286,204]],[[294,210],[304,210]]);
+ const bug=(k,a,f)=>flat([65,192],[94,196],[[99,153],[102,150]],[[101,113],[104,110]],[170,200],k,a,f);
+ const pull=(e,w)=>flat([68,193],[96,194],e,w,[174,200],[[223,156],[230,150]],[[271,204],[282,204]],[[288,210],[300,210]]);
+ const march=(w,k,a,f,over=false)=>standing(sf,over?[[156,112],[204,43]]:ef,w,k,a,f);
+ const plank=(w,e)=>P([180,45],[[154,78],[206,78]],e,w,[[166,145],[194,145]],[[158,179],[202,179]],[[146,215],[214,215]],[[139,224],[221,224]]);
+ const sideOpen=(s,e,w,h)=>P(h,s,e,w,[[172,151],[181,148]],[[225,177],[227,177]],[[207,216],[213,216]],[[193,219],[200,219]]);
+ const ankle=(k,s,h,e,w,p)=>P(h,s,e,w,p,[[128,177],k],[[83,219],[228,219]],[[103,224],[249,224]]);
+ const squat=(h,s,e,w,p,k,a,f)=>P(h,[s,s],e,w,[p,p],k,a,f);
+ const squatUp=squat([159,43],[160,73],[[194,90],[198,95]],[[246,99],[249,104]],[160,139],[[160,176],[170,176]],[[160,218],[170,218]],[[181,225],[191,225]]);
+ const squatDown=squat([161,111],[163,137],[[203,117],[204,126]],[[246,99],[249,104]],[133,191],[[184,184],[193,181]],[[160,218],[170,218]],[[181,225],[191,225]]);
+ return {
+ "shoulder-circles":{view:"Front view · shoulder rolls, arms relaxed",frames:[standing(sf,ef,wf,kf,af,ff),standing([[157,65],[203,65]],[[154,100],[206,100]],[[154,129],[206,129]],kf,af,ff),standing([[151,73],[209,73]],[[148,108],[212,108]],[[148,137],[212,137]],kf,af,ff),standing([[157,81],[203,81]],[[154,116],[206,116]],[[154,145],[206,145]],kf,af,ff)],hint:"Roll shoulders up, back and down. Keep arms relaxed; reverse direction."},
+ "prone-y-raise":{view:"Top view · arms form a Y; small lift",mat:true,frames:[prone([[132,52],[228,52]],[[108,31],[252,31]]),prone([[128,50],[232,50]],[[103,25],[257,25]])],hint:"Lift arms slightly off the floor, thumbs up. Keep chest supported."},
+ "prone-w-raise":{view:"Top view · arms form a W; small lift",mat:true,frames:[prone([[125,105],[235,105]],[[112,77],[248,77]]),prone([[129,101],[231,101]],[[115,73],[245,73]])],hint:"Lift bent arms slightly; draw shoulder blades together, not the lower back."},
+ "reverse-snow-angel":{view:"Top view · sweep arms alongside the floor",mat:true,frames:[prone([[150,111],[210,111]],[[147,145],[213,145]]),prone([[120,83],[240,83]],[[87,83],[273,83]]),prone([[130,51],[230,51]],[[108,28],[252,28]])],hint:"Keep arms slightly lifted. Sweep from hips to overhead and back."},
+ "db-pullover":{view:"Side view · floor pullover",mat:true,frames:[pull([[93,149],[99,147]],[[94,103],[100,103]]),pull([[69,166],[75,166]],[[31,176],[38,172]])],weights:[[1]],hint:"Keep a soft elbow bend. Lower only to a comfortable shoulder range; keep ribs down."},
+ "db-squeeze-press":{view:"Side view · dumbbells remain together",mat:true,frames:[pull([[117,181],[125,178]],[[118,155],[126,155]]),pull([[110,134],[116,134]],[[112,88],[120,88]])],weights:[[0,1]],hint:"Gently squeeze the two dumbbells together and press upward; lower under control."},
+ "db-dead-bug":{view:"Side view · hold weight steady, alternate legs",mat:true,frames:[bug([[200,159],[207,153]],[[241,159],[248,153]],[[251,159],[258,153]]),bug([[200,159],[223,187]],[[241,159],[274,193]],[[251,159],[287,194]]),bug([[219,187],[207,153]],[[270,193],[248,153]],[[283,194],[258,153]])],weights:[[1]],hint:"Keep weight over chest and lower back supported. Extend one leg at a time."},
+ "db-weighted-crunch":{view:"Side view · weight held against chest",mat:true,frames:[crunch([72,190],[101,195],[[119,176],[124,176]],[[113,158],[121,158]]),crunch([100,147],[123,166],[[140,156],[145,156]],[[132,137],[140,137]])],weights:[[1]],hint:"Lift shoulder blades slightly, curling ribs toward pelvis. Do not sit all the way up or pull the neck."},
+ "db-suitcase-march":{view:"Front view · single-sided load",frames:[march(wf,kf,af,ff),march(wf,[[167,153],[193,174]],[[167,184],[195,220]],[[152,190],[210,225]]),march(wf,[[167,174],[193,153]],[[165,220],[193,184]],[[151,225],[208,190]])],weights:[[1]],hint:"Hold one dumbbell at your side. Alternate knee lifts; stay upright. Change hands after the set."},
+ "db-plank-drag":{view:"Top view · drag across the floor",mat:true,frames:[plank([[151,107],[209,107]],[[154,93],[206,93]]),plank([[151,107],[149,118]],[[154,93],[180,102]]),plank([[211,118],[209,107]],[[180,102],[206,93]])],groundWeight:[[211,118],[149,118],[211,118]],hint:"One hand stays planted. Drag a light non-rolling dumbbell across, keeping hips level; alternate sides."},
+ "db-overhead-march":{view:"Front view · overhead weight remains steady",frames:[march([[154,140],[204,16]],kf,af,ff,true),march([[154,140],[204,16]],[[167,153],[193,174]],[[167,184],[195,220]],[[152,190],[210,225]],true),march([[154,140],[204,16]],[[167,174],[193,153]],[[165,220],[193,184]],[[151,225],[208,190]],true)],weights:[[1]],hint:"Keep overhead arm steady, ribs down. Alternate knee lifts; switch sides. Use a light load."},
+ "thoracic-rotation":{view:"Top view · side-lying open book",mat:true,frames:[sideOpen([[102,121],[113,129]],[[131,134],[145,145]],[[159,147],[173,158]],[73,124]),sideOpen([[102,121],[109,107]],[[131,134],[112,72]],[[159,147],[112,36]],[73,115])],hint:"Keep knees together and rotate upper chest as the top arm opens. Do not force shoulder to floor."},
+ "ankle-mobility":{view:"Side view · heel stays down",wall:true,frames:[ankle([208,171],[[163,78],[171,78]],[167,49],[[194,100],[199,100]],[[264,104],[264,114]],[[158,139],[166,139]]),ankle([261,171],[[194,83],[201,83]],[198,54],[[224,100],[229,100]],[[264,104],[264,114]],[[190,143],[198,143]])],hint:"Drive front knee toward wall over toes, with the whole foot planted. Return slowly."},
+ "deep-squat-mobility":{view:"Side view · hold a fixed support",support:true,frames:[squatUp,squatDown,squatDown],hint:"Hold stable support, descend only to a comfortable depth with heels grounded. Hold and stand slowly."}
+ };
+}
+function localDemoSvg(def,frame=0,playing=false){
+ const frames=def.frames,seq=[...frames,frames[0]],duration=frames.length>2?5:3.6;
+ const vals=fn=>seq.map(fn).join(";");
+ const anim=(attr,fn)=>playing?'<animate attributeName="'+attr+'" dur="'+duration+'s" repeatCount="indefinite" values="'+vals(fn)+'"/>':'';
+ const pick=fn=>fn(frames[frame%frames.length]);
+ const line=(f,g,color,width)=>{const u=pick(f),v=pick(g);return '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round">'+anim("x1",p=>f(p)[0])+anim("y1",p=>f(p)[1])+anim("x2",p=>g(p)[0])+anim("y2",p=>g(p)[1])+'</line>'};
+ const circle=(f,r,color)=>{const x=pick(f);return '<circle cx="'+x[0]+'" cy="'+x[1]+'" r="'+r+'" fill="'+color+'">'+anim("cx",p=>f(p)[0])+anim("cy",p=>f(p)[1])+'</circle>'};
+ const joint=(k,i)=>p=>p[k][i];let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="720" height="500"><rect width="360" height="250" fill="#151a1c"/><rect x="14" y="14" width="332" height="222" rx="12" fill="#1d2425" stroke="#35413d"/>';
+ if(def.mat)out+='<rect x="25" y="29" width="310" height="200" rx="10" fill="#26302d" stroke="#3b4942"/>';
+ else out+='<path d="M30 225H330" stroke="#59665c" stroke-width="2"/>';
+ if(def.wall)out+='<path d="M270 30V225" stroke="#78867c" stroke-width="9" stroke-linecap="round"/>';
+ if(def.support)out+='<path d="M250 72V225M238 99H263" stroke="#849187" stroke-width="8" stroke-linecap="round"/>';
+ const skin="#D5A681",far="#9B795F",shirt="#7d9e81",shorts="#4D6261";
+ for(const i of [0,1]){
+ const s=joint("s",i),e=joint("e",i),w=joint("w",i),p=joint("p",i),k=joint("k",i),a=joint("a",i),f=joint("f",i);
+ const color=i?skin:far;
+ out+=line(p,k,i?"#748985":"#4B605D",19)+line(k,a,color,14)+line(a,f,"#C7D0CA",12);
+ if(i===0)out+=line(s,e,color,13)+line(e,w,color,11)+circle(w,6,color);
+ }
+ const torso=p=>[p.s[0],p.s[1],p.p[1],p.p[0]].map(pt=>pt.join(",")).join(" ");
+ const mid=(k)=>p=>[(p[k][0][0]+p[k][1][0])/2,(p[k][0][1]+p[k][1][1])/2];
+ out+=line(mid("s"),mid("p"),shirt,33)+'<polygon points="'+pick(torso)+'" fill="'+shirt+'">'+anim("points",torso)+'</polygon>'+line(joint("p",0),joint("p",1),shorts,20);
+ out+=line(mid("s"),p=>p.h,skin,11)+circle(p=>p.h,14,skin);
+ const hair=p=>[p.h[0],p.h[1]-6];out+=circle(hair,10,"#323632");
+ out+=line(joint("s",1),joint("e",1),skin,13)+line(joint("e",1),joint("w",1),skin,11)+circle(joint("w",1),6,skin);
+ function dumbbell(f){return line(p=>[f(p)[0]-11,f(p)[1]],p=>[f(p)[0]+11,f(p)[1]],"#9AAEA4",5)+line(p=>[f(p)[0]-12,f(p)[1]-6],p=>[f(p)[0]-12,f(p)[1]+6],"#C2F65A",7)+line(p=>[f(p)[0]+12,f(p)[1]-6],p=>[f(p)[0]+12,f(p)[1]+6],"#C2F65A",7)}
+ if(def.weights)for(const i of def.weights.flat())out+=dumbbell(joint("w",i));
+ if(def.groundWeight){const f=p=>def.groundWeight[frames.indexOf(p)]||def.groundWeight[0];out+=dumbbell(f);}
+ out+='</svg>';return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(out);
+}
+const localDemos=makeLocalDemos();
+for(const id of Object.keys(localDemos))media[id]={local:id};
 const cues={
 'goblet-squat':'ഭാരം നെഞ്ചിന് അടുത്തായി പിടിക്കുക. മുട്ടുകൾ കാൽവിരലുകളുടെ ദിശയിൽ വളച്ച് താഴുക; പാദം മുഴുവൻ നിലത്ത് വയ്ക്കുക.',
 'push-up':'തല മുതൽ കുതികാൽ വരെ ശരീരം നേരെ. കൈമുട്ട് ഏകദേശം 30–45 ഡിഗ്രി ചരിവിൽ. നെഞ്ച് പതുക്കെ താഴ്ത്തി തള്ളിയുയർത്തുക.',
@@ -343,21 +413,36 @@ let refresh=()=>{};
 const tr=(en,ml)=>language==='ml'?ml:en;
 const q=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const photo=(record,i)=>{const path=i===2&&record.peak?record.peak:record.start;return path.startsWith('https://')?path:source+path;};
+const photo=(record,i)=>{if(record.local)return localDemoSvg(localDemos[record.local],i-1);const path=i===2&&record.peak?record.peak:record.start;return path.startsWith('https://')?path:source+path;};
 export function decorateCards(){
  document.querySelectorAll('.exercise-card').forEach(card=>{
   const id=card.dataset.id, el=card.querySelector('.exercise-thumb');if(!el)return;
   const m=media[id];el.style.setProperty('--photo','none');el.style.backgroundImage='none';el.classList.add('specific-media');
   el.querySelectorAll('.thumb-person,.thumb-grid,.tiny-equipment,.specific-photo,.media-missing').forEach(x=>x.remove());
-  if(m){const img=document.createElement('img');img.className='specific-photo';img.decoding='async';img.alt=card.querySelector('h3').textContent+' exercise illustration';img.loading='lazy';img.src=photo(m,1);img.onerror=()=>{img.remove();el.append(Object.assign(document.createElement('span'),{className:'media-missing',textContent:'Illustration unavailable'}));};el.prepend(img);}
+  if(m){const img=document.createElement('img');img.className='specific-photo';img.decoding='async';img.alt=card.querySelector('h3').textContent+(m.local?' schematic illustration':' exercise illustration');img.loading='lazy';img.src=photo(m,1);img.onerror=()=>{img.remove();el.append(Object.assign(document.createElement('span'),{className:'media-missing',textContent:'Illustration unavailable'}));};el.prepend(img);}
   else {const info=document.createElement('div');info.className='media-missing';const title=document.createElement('strong');title.textContent=tr('Written form guide','വ്യായാമ നിർദ്ദേശം');const hint=document.createElement('small');hint.textContent=tr('Matching media unavailable · View form for instructions','ചിത്രം ലഭ്യമല്ല · നിർദ്ദേശങ്ങൾ കാണുക');info.append(title,hint);el.append(info);}
  });
 }
 export function stopDemo(){clearInterval(photoTimer);photoTimer=null;}
+function showLocalDemo(ex,panel,record){
+ const def=localDemos[record.local];
+ const img=document.createElement("img");img.className="demo-photo";img.alt=ex.name+" animated schematic";img.src=localDemoSvg(def);
+ const controls=document.createElement("div");controls.className="demo-controls";
+ const note=document.createElement("span");note.textContent=tr("Animated schematic · not a real photo or trainer-reviewed video","ആനിമേറ്റഡ് രേഖാചിത്രം · യഥാർത്ഥ ഫോട്ടോയല്ല");
+ const view=document.createElement("span");view.textContent=def.view;
+ const hint=document.createElement("span");hint.textContent=def.hint;
+ const play=document.createElement("button");play.type="button";play.className="light-btn";play.textContent=tr("Play animation","ആനിമേഷൻ");
+ const next=document.createElement("button");next.type="button";next.className="light-btn";next.textContent=tr("Next position","അടുത്ത പോസിഷൻ");
+ let frame=0,playing=false;
+ play.onclick=()=>{playing=!playing;img.src=localDemoSvg(def,frame,playing);play.textContent=playing?tr("Stop animation","നിർത്തുക"):tr("Play animation","ആനിമേഷൻ")};
+ next.onclick=()=>{playing=false;frame=(frame+1)%def.frames.length;img.src=localDemoSvg(def,frame);play.textContent=tr("Play animation","ആനിമേഷൻ")};
+ controls.append(note,view,hint,play,next);panel.append(img,controls);
+}
 export function showDemo(ex){
  stopDemo();const panel=q('.modal-animation');if(!panel)return;
  panel.replaceChildren();const m=media[ex.id];
- if(m){
+ if(m?.local){showLocalDemo(ex,panel,m);}
+ else if(m){
   const img=document.createElement('img');img.className='demo-photo';img.alt=ex.name+' exercise position';img.src=photo(m,1);panel.append(img);
   const controls=document.createElement('div');controls.className='demo-controls';const note=document.createElement('span');note.textContent=!m.peak?tr('Single position illustration','പോസിഷൻ ചിത്രം'):tr('Start / finish illustration playback · not full-motion video','തുടക്കവും അവസാനവും കാണിക്കുന്ന ചിത്രങ്ങൾ · പൂർണ വീഡിയോ അല്ല');
   controls.append(note);if(m.synthetic)note.textContent=tr('AI-created position illustration · not a form-verified video','AI ചിത്രീകരണം · പരിശോധിച്ച വീഡിയോ അല്ല');if(ex.id==='neck-isometric')note.textContent=tr('Side-resistance position illustrated; use written cues for other directions.','വശത്തേക്കുള്ള പ്രതിരോധം ചിത്രത്തിൽ; മറ്റു ദിശകൾക്ക് നിർദ്ദേശം വായിക്കുക.');
@@ -408,7 +493,7 @@ export function installIntegration(){
  const preferences=document.createElement('section');preferences.className='side-card cloud-history';preferences.innerHTML='<h3>Training profile / പരിശീലന പ്രൊഫൈൽ</h3><form id="trainingProfile" class="training-profile"><label>Goal / ലക്ഷ്യം<select name="goal"><option>Muscle gain</option><option>Fat loss</option><option>Body recomposition</option><option>Fitness</option></select></label><label>Level / നിലവാരം<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Equipment / ഉപകരണങ്ങൾ<select name="equipment"><option>No equipment</option><option>Dumbbells</option><option>Gym equipment</option></select></label><label>Minutes / മിനിറ്റ്<input type="number" name="minutes" min="10" max="90" value="45" required></label><label>Rest days / വിശ്രമദിനങ്ങൾ<input name="restDays" maxlength="80" placeholder="Wednesday, Sunday"></label><label><input name="share" type="checkbox"> Include these training preferences in AI coach questions</label><button class="primary-btn" type="submit">Save profile</button><p id="profileStatus" role="status"></p></form>';q('#settingsView').append(preferences);
  const pf=q('#trainingProfile');pf.onsubmit=async e=>{e.preventDefault();const status=q('#profileStatus');if(!user){status.textContent='Sign in to save cloud preferences.';return;}const data=Object.fromEntries(new FormData(pf));try{await cloud.setProfile(data);status.textContent='Profile saved to your account.';}catch(e){status.textContent=e.message;}};
  const historyPanel=document.createElement('section');historyPanel.className='side-card cloud-history';historyPanel.innerHTML='<h3>Cloud workout history / പരിശീലന ചരിത്രം</h3><div id="cloudHistory">Sign in to view cloud workout history.</div>';q('#progressView').append(historyPanel);
- const note=document.createElement('p');note.className='media-credit';note.innerHTML='Exercise data by <a href="https://repdb.co/" target="_blank" rel="noopener noreferrer">RepDB (repdb.co)</a> · Free in-app illustrations with attribution. Selected additional illustrations: <a href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations</a> (CC0, AI-created, not coach-reviewed). Additional still artwork: <a href="https://github.com/AlexMollard/Open-Exercise-Art" target="_blank" rel="noopener noreferrer">Open Exercise Art / Alex Mollard</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, unmodified. Two-position playback is not full-motion animation.';
+ const note=document.createElement('p');note.className='media-credit';note.innerHTML='Exercise data by <a href="https://repdb.co/" target="_blank" rel="noopener noreferrer">RepDB (repdb.co)</a> · Free in-app illustrations with attribution. Selected additional illustrations: <a href="https://github.com/hitmanrepo/open-exercise-illustrations" target="_blank" rel="noopener noreferrer">Open Exercise Illustrations</a> (CC0, AI-created, not coach-reviewed). Additional still artwork: <a href="https://github.com/AlexMollard/Open-Exercise-Art" target="_blank" rel="noopener noreferrer">Open Exercise Art / Alex Mollard</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, unmodified. Two-position playback is not full-motion animation. KINETIQ original animated schematics are simplified instructional diagrams, not real photographs or trainer-reviewed motion capture.';
  q('#exercisesView').append(note);
  const coachNote=q('.trainer-note');if(coachNote)coachNote.textContent='AI coach requires cloud account and administrator configuration.';
  q('.coach-profile span:nth-child(2)')?.setAttribute('title','AI service requires account setup');
