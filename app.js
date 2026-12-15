@@ -1603,8 +1603,8 @@ const $$ = (selector, scope=document) => [...scope.querySelectorAll(selector)];
 function setView(view) {
   state.currentView = view;
   $$('.view').forEach(section => section.classList.toggle('active-view', section.id === `${view}View`));
-  $$('.nav-item, .mobile-nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === view));
-  const crumb = view.charAt(0).toUpperCase() + view.slice(1);
+  $$('.nav-item, .mobile-nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === (view==='session'?'plans':view)));
+  const crumb = view==='session'?'Workout session':view.charAt(0).toUpperCase() + view.slice(1);
   $('#breadcrumbCurrent').textContent = crumb;
   window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -1757,10 +1757,7 @@ function bindEvents() {
   $$('.meal-check').forEach(btn => btn.addEventListener('click', () => { const selected = btn.classList.toggle('logged'); btn.textContent = selected ? '✓ Selected' : '＋ Select idea'; }));
 }
 
-function updatePlanCopy() {
-  const copy = { build:['Foundations of strength','A simple, progressive path to stronger lifts and visible lean muscle — built for an intermediate lifter training 4 days each week.'], lose:['Cut with confidence','A balanced programme that combines strength and conditioning so you lose fat while keeping the muscle you have built.'], fitness:['Everyday athlete','Build stamina, mobility and full-body strength with varied sessions that keep training fresh and sustainable.'] }[state.plan];
-  $('#planTitle').textContent = copy[0]; $('#planDescription').textContent = copy[1];
-}
+function updatePlanCopy(){window.kinetiqRefreshWeeklyPlan?.();}
 function updateNutrition() {
   const copy = { build:['—','Lean muscle fuel'], lose:['—','Fat loss fuel'], maintain:['—','Balanced daily fuel'] }[state.nutrition];
   $('#calorieValue').textContent = copy[0]; $('#calorieTitle').textContent = copy[1];
@@ -1780,28 +1777,128 @@ function openWorkoutTimer() {
 }
 
 
-function initRoutineBuilder(){
- const level=$('#routineLevel'),mode=$('#routineMode'),target=$('#routineDays');if(!level||!mode||!target)return;
- const catalog={
- bodyweight:{upper:['push-up','pike-push-up','prone-w-raise','reverse-snow-angel'],lower:['split-squat','glute-bridge','calf-raise','reverse-crunch'],full:['bodyweight-squat','push-up','glute-bridge','bird-dog','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']},
- dumbbell:{upper:['floor-press','one-arm-row','lateral-raise','hammer-curl','dumbbell-shrug'],lower:['goblet-squat','romanian-deadlift','calf-raise','reverse-crunch'],full:['goblet-squat','floor-press','one-arm-row','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']},
- gym:{upper:['machine-chest-press','lat-pulldown','machine-seated-row','lateral-raise','hammer-curl','cable-triceps-pushdown'],lower:['leg-press','seated-leg-curl','machine-calf-raise','cable-crunch'],full:['leg-press','machine-chest-press','machine-seated-row','seated-leg-curl','front-plank'],recovery:['shoulder-circles','hip-flexor-stretch']}
- };
- function render(){
- const type=mode.value,lv=level.value,c=catalog[type];if(!c)return;
- const upper=lv==='advanced'?(type==='dumbbell'?['floor-press','db-bent-row','db-arnold-press','db-reverse-fly','farmer-carry']:type==='gym'?['barbell-incline-press','barbell-row','lat-pulldown','cable-lateral-raise','cable-face-pull']:['archer-push-up','pike-push-up','prone-w-raise','reverse-snow-angel']):c.upper;
- const lower=lv==='advanced'?(type==='dumbbell'?['db-bulgarian-squat','db-single-leg-rdl','db-calf-raise','db-plank-drag']:type==='gym'?['barbell-squat','barbell-rdl','machine-calf-raise','cable-woodchop']:['assisted-single-leg-squat','single-leg-bridge','calf-raise','hollow-hold']):c.lower;
- const days=lv==='beginner'?[['Monday','Full body',c.full],['Tuesday','Mobility',c.recovery],['Thursday','Full body',c.full],['Friday','Mobility',c.recovery],['Saturday','Full body',c.full]]:[['Monday','Upper body',upper],['Tuesday','Lower body',lower],['Thursday','Upper body',upper],['Friday','Lower body',lower],['Saturday','Full body',c.full]];
- const bodyweightNote=type==='bodyweight'?' No-equipment training has limited pulling resistance for back and forearm growth.':'';
- const sets=lv==='beginner'?2:3;
- target.innerHTML='<p>Warm up 5 minutes. Finish with 2–3 minutes of easy movement. Use controlled form; stop with 1–3 good reps remaining. Rest days: Wednesday & Sunday.'+bodyweightNote+'</p>'+days.map(([day,title,ids])=>{
- const recovery=title==='Mobility';const rows=ids.map(id=>{const ex=exercises.find(e=>e.id===id);if(!ex)return '';const n=recovery?2:sets;return '<div class="routine-ex"><strong>'+ex.name+'</strong><small>'+n+' × '+ex.reps+' · rest '+ex.rest+'</small><button type="button" data-routine-ex="'+ex.id+'">View form ↗</button></div>'}).join('');
- return '<article class="routine-day"><h3>'+day+' · '+title+'</h3>'+rows+'<button type="button" class="primary-btn" data-routine-day="'+day+' '+title+'">Start session timer</button></article>';
- }).join('');
- target.querySelectorAll('[data-routine-ex]').forEach(b=>b.onclick=()=>openExercise(b.dataset.routineEx));
- target.querySelectorAll('[data-routine-day]').forEach(b=>b.onclick=()=>showToast(b.dataset.routineDay));
+function buildWeeklyPlan(exercises,{level="intermediate",mode="dumbbell",goal="build",minutes=20,days=["Monday","Tuesday","Thursday","Friday","Saturday"],focus="balanced"}={}){
+ const lookup=Object.fromEntries(exercises.map(e=>[e.id,e]));
+ const c={
+ bodyweight:{push:["incline-push-up","push-up","pike-push-up","close-grip-push-up","scapular-push-up"],pull:["prone-w-raise","prone-y-raise","reverse-snow-angel","scapular-push-up","bird-dog"],legs:["bodyweight-squat","split-squat","glute-bridge","calf-raise","reverse-crunch"],core:["dead-bug","front-plank","reverse-crunch","side-plank","bird-dog"],extra:["prone-y-raise","scapular-push-up","neck-isometric","dead-bug","hip-flexor-stretch"]},
+ dumbbell:{push:["floor-press","db-shoulder-press","lateral-raise","db-triceps-extension","db-squeeze-press"],pull:["one-arm-row","db-bent-row","db-reverse-fly","hammer-curl","dumbbell-shrug","db-wrist-curl","db-wrist-extension"],legs:["goblet-squat","romanian-deadlift","db-split-squat","db-calf-raise","reverse-crunch"],core:["db-weighted-crunch","db-dead-bug","front-plank","db-suitcase-carry","reverse-crunch"],extra:["lateral-raise","hammer-curl","dumbbell-shrug","farmer-carry","db-wrist-extension","neck-isometric","reverse-crunch"]},
+ gym:{push:["machine-chest-press","machine-shoulder-press","cable-lateral-raise","cable-triceps-pushdown","machine-pec-deck"],pull:["lat-pulldown","machine-seated-row","cable-face-pull","cable-curl","dumbbell-shrug","db-wrist-curl"],legs:["leg-press","seated-leg-curl","db-split-squat","machine-calf-raise","cable-crunch"],core:["cable-pallof","cable-crunch","front-plank","dead-bug","side-plank"],extra:["lateral-raise","cable-face-pull","hammer-curl","dumbbell-shrug","farmer-carry","neck-isometric","reverse-crunch"]}
+ }[mode];
+ if(!c)return [];
+ const unique=ids=>[...new Set(ids)];
+ const permitted=id=>lookup[id]&&(level!=="beginner"||lookup[id].level==="beginner");
+ const pick=(list,n=1)=>list.filter(permitted).slice(0,n);
+ const full=unique([...pick(c.legs,1),...pick(c.push,1),...pick(c.pull,1),...pick(c.legs.slice(1),1),...pick(c.core,1),...pick(c.extra,1)]);
+ const upper=unique([...pick(c.push,1),...pick(c.pull,1),...pick(c.push.slice(1),1),...pick(c.pull.slice(1),1),...pick(c.extra,2)]);
+ const lower=unique([...pick(c.legs,4),...pick(c.core,2)]);
+ const push=unique([...pick(c.push,5),...pick(c.core,1)]);
+ const pull=unique([...pick(c.pull,6),...pick(c.core,1)]);
+ const priority=focus==="vtaper"?unique([...pick(c.pull,2),...pick(c.extra,3),...pick(c.core,2)]):focus==="core"?unique([...pick(c.core,3),...pick(c.extra,2)]):unique([...pick(c.extra,4),...pick(c.core,2)]);
+ const recovery=["shoulder-circles","cat-cow","hip-flexor-stretch","dead-bug"].filter(permitted);
+ const count=days.length;
+ let split=count<=3?Array.from({length:count},(_,i)=>[i%2===0?"Full body A":"Full body B",i%2===0?full:unique([...pick(c.legs.slice(1),1),...pick(c.push.slice(1),1),...pick(c.pull.slice(1),1),...full])]):count===4?[["Upper A",upper],["Lower A",lower],["Upper B",unique([...pick(c.pull,1),...upper])],["Lower B",unique([...pick(c.legs.slice(1),1),...lower])]]:[["Push",push],["Pull",pull],["Lower body",lower],["Upper body & core",upper],["Accessories & mobility",priority]];
+ if(level==="beginner"&&count>=4)split=count===4?[["Full body A",full],["Mobility",recovery],["Full body B",full],["Mobility & core",recovery]]:[["Full body A",full],["Mobility",recovery],["Full body B",full],["Mobility & core",recovery],["Full body C",full]];
+ return days.map((day,i)=>{
+ const [title,ids]=split[i];const mobility=title.includes("Mobility")&&!title.includes("Accessories");const warm=minutes<=20?180:300,cool=120;
+ let left=minutes*60-warm-cool;const rows=[];
+ const baseSets=mobility||level==="beginner"||minutes<=20||goal==="fitness"?2:3;
+ const maxEx=minutes<=20?4:minutes<=30?5:7;
+ for(const id of ids.filter(permitted).slice(0,maxEx)){
+  const ex=lookup[id],rest=parseInt(ex.rest)||60;
+  const isTimed=/sec|\\ds\\b/.test(ex.reps);const nums=ex.reps.match(/\\d+/g)||["12"];const reps=Number(nums[nums.length-1]);
+  const work=(isTimed?reps:Math.max(25,reps*3))*(/side|direction/.test(ex.reps)?(ex.id==="neck-isometric"?4:2):1);
+  let sets=baseSets;while(sets>0&&sets*(work+rest)+20>left)sets--;
+  if(!sets)continue;left-=sets*(work+rest)+20;rows.push({id,sets,reps:ex.reps,rest,work});
  }
- level.addEventListener('change',render);mode.addEventListener('change',render);render();
+ return {day,title:goal==="fitness"&&!mobility?title+" · controlled pace":title,rows,minutes,estimated:Math.ceil((minutes*60-left)/60),warm,cool};
+ });
+}
+function workoutClock(plan,now=Date.now){
+ let status="ready",active=null,restUntil=0,first=null,ended=null;
+ const rows=plan.rows.map(x=>({...x,done:0,elapsed:0,records:[]}));
+ const clock=()=>now();
+ return {
+ rows,
+ snapshot(){return {status,active:active?{index:active.index,seconds:Math.max(0,Math.floor((clock()-active.at)/1000))}:null,rest:Math.max(0,Math.ceil((restUntil-clock())/1000)),elapsed:first===null?0:Math.max(0,Math.floor(((ended??clock())-first)/1000)),completed:rows.reduce((n,x)=>n+x.done,0),total:rows.reduce((n,x)=>n+x.sets,0)}},
+ start(index){const row=rows[index];if(status==="finished"||active||clock()<restUntil||!row||row.done>=row.sets)return false;if(first===null)first=clock();status="running";active={index,at:clock()};return true},
+ finish(index){if(status==="finished"||!active||active.index!==index)return false;const seconds=Math.max(0,Math.floor((clock()-active.at)/1000));if(seconds<1)return false;const row=rows[index];row.done++;row.elapsed+=seconds;row.records.push(seconds);active=null;restUntil=rows.every(x=>x.done===x.sets)?0:clock()+row.rest*1000;return true},
+ skipRest(){restUntil=0},
+ end(){if(status==="finished"||active||!rows.some(x=>x.done))return false;ended=clock();status="finished";restUntil=0;return true}
+ };
+}
+function initRoutineBuilder(){
+ const builder=$(".routine-builder"),host=$("#plansView");if(!builder||!host)return;
+ const goalTabs=host.querySelector(".goal-switcher");if(goalTabs)host.insertBefore(goalTabs,builder);
+ host.querySelector(".plan-layout")?.remove();
+ const style=document.createElement("style");style.textContent=`#plansView .routine-builder{background:#141719;border:1px solid #292e30;padding:22px}#plansView .routine-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}#plansView .routine-controls select{background:#101314;color:#eff1ec;border:1px solid #3b4140;padding:10px;border-radius:8px}#kpDays{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}#kpDays label{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #39423b;border-radius:8px;font-size:12px;cursor:pointer}#kpDays input{accent-color:#c4ff36}#routineDays{display:grid;gap:10px}.kp-day{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px;border:1px solid #303635;border-radius:12px;background:#101314}.kp-day h3{font-size:17px;margin:5px 0}.kp-day p,.kp-note{font-size:12px;color:#a7ada7;line-height:1.5}.kp-tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:#c7fa61}.kp-rest{opacity:.8}.kp-day .primary-btn{min-height:42px}.kp-week-summary{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#c7cdc6}.kp-week-summary span{border:1px solid #303635;padding:8px 12px;border-radius:8px}#sessionView{padding-bottom:90px}#sessionView .kp-top{display:flex;justify-content:space-between;align-items:start;gap:14px;flex-wrap:wrap;margin-bottom:18px}#sessionView .kp-top h1{font-size:clamp(28px,4vw,44px);margin:8px 0}#sessionView .kp-panel{background:#141719;border:1px solid #303635;padding:18px;border-radius:14px;margin-bottom:12px}#sessionView .kp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#sessionView .kp-stats div{background:#101314;padding:14px;border-radius:9px;min-width:0}#sessionView .kp-stats strong{display:block;font-size:clamp(20px,3vw,30px);font-variant-numeric:tabular-nums;margin-top:6px}#sessionView .kp-stats small,#sessionView p{color:#a7ada7;font-size:12px;line-height:1.55}#sessionView .kp-progress{height:5px;background:#333b34;border-radius:9px;overflow:hidden;margin-top:12px}#sessionView .kp-progress i{display:block;background:#c4ff36;height:100%;width:0}#sessionView .kp-ex{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}#sessionView .kp-ex h3{font-size:18px;margin:6px 0}#sessionView .kp-ex button.kp-name{display:block;text-align:left;color:#f0f2ec;background:none;border:0;padding:0;cursor:pointer;font-size:18px;font-weight:750}#sessionView .kp-ex button.kp-name:hover{text-decoration:underline}#sessionView .kp-setdots{display:flex;gap:6px;margin:9px 0;flex-wrap:wrap}#sessionView .kp-setdots span{border:1px solid #434b41;background:#191f1b;padding:5px 8px;border-radius:6px;font-size:11px}#sessionView .kp-setdots .done{color:#c4ff36;border-color:#739a36}#sessionView .kp-ex .kp-action{display:grid;gap:7px;min-width:132px}#sessionView button{cursor:pointer}#sessionView button:disabled{cursor:not-allowed;opacity:.45}#sessionView .kp-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}#sessionView .kp-secondary{background:#1b211d;color:#e1e8db;border:1px solid #404a40;border-radius:8px;padding:10px 14px;font-weight:650}#sessionView .kp-restline{margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#sessionView .kp-details{grid-column:1/-1;border-top:1px solid #303635;padding-top:10px}#sessionView .kp-details summary{cursor:pointer;color:#c4ff36;font-size:12px}#sessionView .kp-details p{margin:7px 0}#sessionView .kp-status{color:#c4ff36;font-size:13px}body:has(#sessionView.active-view) #exerciseModal .modal-start{display:none!important}@media(max-width:600px){#plansView .routine-builder{padding:14px}.kp-day{grid-template-columns:1fr}.kp-day .primary-btn{width:100%}#sessionView .kp-panel{padding:13px}#sessionView .kp-ex{grid-template-columns:1fr}#sessionView .kp-ex .kp-action{grid-template-columns:1fr 1fr;min-width:0}#sessionView .kp-stats div{padding:9px}#sessionView .kp-stats small{font-size:10px}}`;
+ document.head.append(style);
+ const weekdays=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ let prefs={level:"intermediate",mode:"dumbbell",minutes:20,focus:"balanced",days:weekdays.filter(d=>d!=="Wednesday"&&d!=="Sunday")};
+ try{const old=JSON.parse(localStorage.getItem("kinetiq.weekly.settings.v1")||"null");if(old&&["beginner","intermediate","advanced"].includes(old.level)&&["bodyweight","dumbbell","gym"].includes(old.mode)&&[20,30,45,60].includes(old.minutes)&&["balanced","vtaper","core"].includes(old.focus)&&Array.isArray(old.days)){prefs={...old,days:weekdays.filter(d=>old.days.includes(d)).slice(0,5)};if(prefs.days.length<2)prefs.days=["Monday","Thursday"]}}catch{}
+ builder.innerHTML='<span class="kp-tag">PERSONAL WEEKLY PROGRAMME</span><h2 id="routineTitle" style="margin-top:9px">Your training week</h2><p>Choose the goal above, then tailor the schedule to your level, equipment, time and focus. Each session has its own guided workout screen.</p><div class="routine-controls"><label>Level<select id="routineLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Equipment<select id="routineMode"><option value="bodyweight">Home · No equipment</option><option value="dumbbell">Home · Dumbbells</option><option value="gym">Gym · Weights & machines</option></select></label><label>Time per session<select id="kpMinutes"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><label>Focus<select id="kpFocus"><option value="balanced">Balanced whole body</option><option value="vtaper">V-taper & forearms</option><option value="core">Core & stability</option></select></label></div><p>Training days · choose 2–5</p><div id="kpDays">'+weekdays.map(d=>'<label><input type="checkbox" value="'+d+'">'+d.slice(0,3)+'</label>').join("")+'</div><p id="kpPlanMessage" class="kp-note" role="status"></p><div id="routineDays"></div>';
+ const level=$("#routineLevel"),mode=$("#routineMode"),minutes=$("#kpMinutes"),focus=$("#kpFocus"),dayInputs=[...$("#kpDays").querySelectorAll("input")],target=$("#routineDays");
+ level.value=prefs.level;mode.value=prefs.mode;minutes.value=String(prefs.minutes);focus.value=prefs.focus;dayInputs.forEach(x=>x.checked=prefs.days.includes(x.value));
+ let week=[],session=null,engine=null,owner=null,interval=null,saving=false,saved=false;
+ const screen=document.createElement("section");screen.id="sessionView";screen.className="view";host.parentElement.append(screen);
+ const format=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const exById=Object.fromEntries(exercises.map(x=>[x.id,x]));
+ function renderPlan(){
+ const chosen=dayInputs.filter(x=>x.checked).map(x=>x.value);
+ if(chosen.length<2||chosen.length>5){$("#kpPlanMessage").textContent="Choose between two and five training days.";return}
+ $("#kpPlanMessage").textContent="";
+ prefs={level:level.value,mode:mode.value,minutes:Number(minutes.value),focus:focus.value,days:chosen};
+ try{localStorage.setItem("kinetiq.weekly.settings.v1",JSON.stringify(prefs))}catch{}
+ week=buildWeeklyPlan(exercises,{...prefs,goal:state.plan});
+ const label={build:"Muscle gain",lose:"Fat loss support",fitness:"General fitness"}[state.plan]||"Muscle gain";
+ target.innerHTML='<div class="kp-week-summary"><span>'+label+'</span><span>'+chosen.length+' training days</span><span>'+prefs.minutes+' min target</span><span>'+ (7-chosen.length)+' rest days</span></div><p class="kp-note">Estimated times include warm-up, rest and cool-down; actual times vary. '+(prefs.mode==="bodyweight"?"No-equipment pulling resistance is limited; use dumbbells or gym equipment for stronger back development. ":"")+(state.plan==="lose"?"Strength work supports muscle retention; nutrition and overall activity determine fat loss. ":"")+'Keep at least 1–3 good reps in reserve.</p>'+(session&&!saved?'<button class="primary-btn" type="button" data-kp-resume>Resume current session</button>':'')+weekdays.map(day=>{const d=week.find(x=>x.day===day);if(!d)return '<article class="kp-day kp-rest"><div><span class="kp-tag">'+day+'</span><h3>Rest & recovery</h3><p>Easy movement or rest as needed.</p></div></article>';return '<article class="kp-day"><div><span class="kp-tag">'+d.day+'</span><h3>'+esc(d.title)+'</h3><p>'+d.rows.length+' exercises · approx. '+d.estimated+' min · '+d.rows.reduce((n,x)=>n+x.sets,0)+' sets</p><p>'+d.rows.map(x=>esc(exById[x.id].name)).join(' · ')+'</p></div><button type="button" class="primary-btn" data-kp-session="'+d.day+'" '+(!d.rows.length?"disabled":"")+'>Open session →</button></article>'}).join("");
+ target.querySelectorAll("[data-kp-session]").forEach(b=>b.onclick=()=>openSession(week.find(d=>d.day===b.dataset.kpSession)));
+ const resume=target.querySelector("[data-kp-resume]");if(resume)resume.onclick=()=>{setView("session");tick()};
+ }
+ const caution=ex=>ex.id==="neck-isometric"?"Use gentle hand resistance only; keep your head neutral. Stop for pain or dizziness.":ex.id==="renegade-row"||ex.id==="db-plank-drag"?"Use stable non-rolling weights and a wide base. Do not rotate the hips.":ex.category==="mobility"?"Move slowly in a comfortable range; never force a stretch.":ex.equipment==="machine"?"Adjust seat and pads, check the weight pin, and control the return.":ex.equipment==="barbell"?"Use suitable rack safeties or a spotter when needed. Learn the movement with a light load.":ex.equipment==="dumbbell"?"Use a load you can control throughout. Avoid swinging and dropping weights.":"Maintain controlled alignment and breathe normally. Use an easier variation if form breaks down.";
+ function renderSession(){
+ const snap=engine.snapshot();
+ screen.innerHTML='<div class="kp-top"><div><button type="button" class="kp-secondary" data-kp-action="back">← My plans</button><p class="eyebrow" style="margin-top:16px">'+esc(session.day)+' · GUIDED SESSION</p><h1>'+esc(session.title)+'</h1><p>Warm up '+Math.round(session.warm/60)+' min before starting · cool down '+Math.round(session.cool/60)+' min after training.</p></div><span class="kp-tag">'+session.rows.length+' EXERCISES</span></div><div class="kp-panel"><div class="kp-stats"><div><small>Session time</small><strong id="kpElapsed">0:00</strong></div><div><small>Completed sets</small><strong id="kpCompleted">0 / '+snap.total+'</strong></div><div><small>Rest remaining</small><strong id="kpRest">0:00</strong></div></div><div class="kp-progress"><i id="kpProgress"></i></div><div class="kp-restline"><span id="kpTimerMessage" class="kp-status" aria-live="polite">Ready when you are.</span><button class="kp-secondary" type="button" data-kp-action="skip" id="kpSkipRest" hidden>End rest early</button></div></div><div id="kpExercises">'+engine.rows.map((row,i)=>{const ex=exById[row.id];return '<article class="kp-panel kp-ex"><div><span class="kp-tag">EXERCISE '+String(i+1).padStart(2,"0")+'</span><h3><button type="button" class="kp-name" data-kp-action="form" data-index="'+i+'">'+esc(ex.name)+' ↗</button></h3><p>'+row.sets+' sets × '+esc(row.reps)+' · '+row.rest+' sec rest · '+esc(ex.muscle.join(", "))+'</p><div class="kp-setdots" id="kpSets'+i+'"></div></div><div class="kp-action"><strong id="kpTime'+i+'" style="font-variant-numeric:tabular-nums">0:00</strong><button type="button" class="primary-btn" id="kpStart'+i+'" data-kp-action="start" data-index="'+i+'">Start set</button><button type="button" class="kp-secondary" data-kp-action="form" data-index="'+i+'">View full form</button></div><details class="kp-details"><summary>Technique & precautions</summary><p>'+esc(ex.description)+'</p><p><strong>How to perform:</strong> '+esc(ex.cue)+'</p><p><strong>Watch out:</strong> '+esc(caution(ex))+' Stop if you feel sharp pain, chest pain or dizziness. Do not rush to beat the timer.</p></details></article>'}).join("")+'</div><div class="kp-panel kp-footer"><button type="button" class="primary-btn" id="kpFinish" data-kp-action="finish">Finish workout & save</button><span id="kpSaveStatus" role="status" class="kp-status"></span></div>';
+ tick();
+ }
+ function tick(){
+ if(!engine||!$("#kpElapsed"))return;const s=engine.snapshot();
+ $("#kpElapsed").textContent=format(s.elapsed);$("#kpCompleted").textContent=s.completed+" / "+s.total;$("#kpRest").textContent=format(s.rest);$("#kpProgress").style.width=(s.total?100*s.completed/s.total:0)+"%";
+ const msg=s.status==="finished"?"Workout ended.":s.active?"Set in progress. Finish when your reps are complete.":s.rest?"Recover before the next set.":s.completed===s.total?"All sets complete. Cool down and save.":"Ready for the next set.";
+ if($("#kpTimerMessage").textContent!==msg)$("#kpTimerMessage").textContent=msg;
+ $("#kpSkipRest").hidden=!s.rest;$("#kpFinish").disabled=saving||saved||!!s.active||s.completed===0;
+ engine.rows.forEach((row,i)=>{const active=s.active?.index===i,btn=$("#kpStart"+i),dots=$("#kpSets"+i),html=Array.from({length:row.sets},(_,n)=>'<span class="'+(n<row.done?"done":"")+'">'+(n<row.done?"✓ ":"")+"Set "+(n+1)+(row.records[n]!==undefined?" · "+format(row.records[n]):"")+'</span>').join("");
+ if(dots.innerHTML!==html)dots.innerHTML=html;
+ $("#kpTime"+i).textContent=format(row.elapsed+(active?s.active.seconds:0));
+ btn.textContent=row.done===row.sets?"Completed ✓":active?"Finish set "+(row.done+1):"Start set "+(row.done+1);
+ btn.disabled=s.status==="finished"||row.done>=row.sets||(!active&&(!!s.active||s.rest>0));
+ });
+ }
+ function openSession(plan){
+ if(!plan||!plan.rows.length)return;
+ if(session&&!saved&&engine.snapshot().status!=="finished"){setView("session");tick();return;}
+ hideToast();session=plan;engine=workoutClock(plan);owner=signedIn();saving=false;saved=false;clearInterval(interval);renderSession();setView("session");interval=setInterval(tick,250);renderPlan();
+ }
+ screen.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-kp-action]");if(!b||!engine)return;const action=b.dataset.kpAction,i=Number(b.dataset.index);
+ if(action==="back"){setView("plans");renderPlan();return}
+ if(action==="form"){const row=engine.rows[i];if(row){openExercise(row.id);$("#modalSets").textContent=row.sets;$("#modalReps").textContent=row.reps;$("#modalRest").textContent=row.rest+" sec";}return}
+ if(action==="skip"){engine.skipRest();tick();return}
+ if(action==="start"){const s=engine.snapshot();if(s.active?.index===i){if(!engine.finish(i)){ $("#kpSaveStatus").textContent="Let at least one second elapse before finishing a set.";return }}else engine.start(i);$("#kpSaveStatus").textContent="";tick();return}
+ if(action==="finish"){
+ const s=engine.snapshot();if(saving||saved||s.active||!s.completed)return;
+ if(s.status!=="finished"&&s.completed<s.total&&!window.confirm("Some sets are incomplete. Finish and save this partial workout?"))return;
+ if(s.status!=="finished"&&!engine.end())return;
+ saving=true;tick();clearInterval(interval);
+ const entry={date:new Date().toISOString(),seconds:Math.min(86400,Math.max(1,engine.snapshot().elapsed))};
+ try{
+ if(owner){saved=await saveCloudSession(entry,owner);$("#kpSaveStatus").textContent=saved?"Session duration saved to your cloud account.":"Cloud save not confirmed. Check Progress before repeating a save.";}
+ else{state.sessions.push({plan:session.day+" · "+session.title,seconds:entry.seconds,endedAt:entry.date,sets:engine.rows.map(x=>({id:x.id,done:x.done,seconds:x.elapsed,records:x.records}))});localStorage.setItem(sessionKey,JSON.stringify(state.sessions));saved=true;renderProgress();$("#kpSaveStatus").textContent="Workout and set timings saved on this device.";}
+ }catch{$("#kpSaveStatus").textContent="Workout save could not be confirmed."}
+ finally{saving=false;if(!saved){$("#kpFinish").textContent="Save not confirmed";saved=true;}tick();renderPlan()}
+ }
+ });
+ [level,mode,minutes,focus].forEach(x=>x.addEventListener("change",renderPlan));mode.addEventListener("change",()=>{if(mode.value==="gym"&&minutes.value==="20"){minutes.value="45";renderPlan()}});dayInputs.forEach(x=>x.addEventListener("change",renderPlan));window.kinetiqRefreshWeeklyPlan=renderPlan;renderPlan();
 }
 
 const todayLabel = $('#todayLabel');
