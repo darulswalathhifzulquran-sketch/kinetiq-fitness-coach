@@ -361,23 +361,23 @@ function localDemoSvg(def,frame=0,playing=false){
  const pick=fn=>fn(frames[frame%frames.length]);
  const line=(f,g,color,width)=>{const u=pick(f),v=pick(g);return '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round">'+anim("x1",p=>f(p)[0])+anim("y1",p=>f(p)[1])+anim("x2",p=>g(p)[0])+anim("y2",p=>g(p)[1])+'</line>'};
  const circle=(f,r,color)=>{const x=pick(f);return '<circle cx="'+x[0]+'" cy="'+x[1]+'" r="'+r+'" fill="'+color+'">'+anim("cx",p=>f(p)[0])+anim("cy",p=>f(p)[1])+'</circle>'};
- const joint=(k,i)=>p=>p[k][i];let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="720" height="500"><rect width="360" height="250" fill="#151a1c"/><rect x="14" y="14" width="332" height="222" rx="12" fill="#1d2425" stroke="#35413d"/>';
- if(def.mat)out+='<rect x="25" y="29" width="310" height="200" rx="10" fill="#26302d" stroke="#3b4942"/>';
+ const joint=(k,i)=>p=>p[k][i];let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="720" height="500"><rect width="360" height="250" fill="#101114"/><rect x="14" y="14" width="332" height="222" rx="12" fill="#17191d" stroke="#292c32"/>';
+ if(def.mat)out+='<rect x="25" y="29" width="310" height="200" rx="10" fill="#1c1e23" stroke="#32363e"/>';
  else out+='<path d="M30 225H330" stroke="#59665c" stroke-width="2"/>';
  if(def.wall)out+='<path d="M270 30V225" stroke="#78867c" stroke-width="9" stroke-linecap="round"/>';
  if(def.support)out+='<path d="M250 72V225M238 99H263" stroke="#849187" stroke-width="8" stroke-linecap="round"/>';
- const skin="#D5A681",far="#9B795F",shirt="#7d9e81",shorts="#4D6261";
+ const skin="#d0d2d4",far="#92979f",shirt="#b6bbc3",shorts="#30343a";
  for(const i of [0,1]){
  const s=joint("s",i),e=joint("e",i),w=joint("w",i),p=joint("p",i),k=joint("k",i),a=joint("a",i),f=joint("f",i);
  const color=i?skin:far;
- out+=line(p,k,i?"#748985":"#4B605D",19)+line(k,a,color,14)+line(a,f,"#C7D0CA",12);
+ out+=line(p,k,i?"#373b42":"#292d34",19)+line(k,a,color,14)+line(a,f,"#b6bac3",12);
  if(i===0)out+=line(s,e,color,13)+line(e,w,color,11)+circle(w,6,color);
  }
  const torso=p=>[p.s[0],p.s[1],p.p[1],p.p[0]].map(pt=>pt.join(",")).join(" ");
  const mid=(k)=>p=>[(p[k][0][0]+p[k][1][0])/2,(p[k][0][1]+p[k][1][1])/2];
  out+=line(mid("s"),mid("p"),shirt,33)+'<polygon points="'+pick(torso)+'" fill="'+shirt+'">'+anim("points",torso)+'</polygon>'+line(joint("p",0),joint("p",1),shorts,20);
  out+=line(mid("s"),p=>p.h,skin,11)+circle(p=>p.h,14,skin);
- const hair=p=>[p.h[0],p.h[1]-6];out+=circle(hair,10,"#323632");
+ const hair=p=>[p.h[0],p.h[1]-6];out+=circle(hair,10,"#b9bdc4");
  out+=line(joint("s",1),joint("e",1),skin,13)+line(joint("e",1),joint("w",1),skin,11)+circle(joint("w",1),6,skin);
  function dumbbell(f){return line(p=>[f(p)[0]-11,f(p)[1]],p=>[f(p)[0]+11,f(p)[1]],"#9AAEA4",5)+line(p=>[f(p)[0]-12,f(p)[1]-6],p=>[f(p)[0]-12,f(p)[1]+6],"#C2F65A",7)+line(p=>[f(p)[0]+12,f(p)[1]-6],p=>[f(p)[0]+12,f(p)[1]+6],"#C2F65A",7)}
  if(def.weights)for(const i of def.weights.flat())out+=dumbbell(joint("w",i));
@@ -386,6 +386,7 @@ function localDemoSvg(def,frame=0,playing=false){
 }
 const localDemos=makeLocalDemos();
 for(const id of Object.keys(localDemos))media[id]={local:id};
+Object.assign(media,{"prone-y-raise":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/prone-y-raise/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/prone-y-raise/end.webp","synthetic":true,"mannequin":true},"prone-w-raise":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/prone-w-raise/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/prone-w-raise/end.webp","synthetic":true,"mannequin":true},"reverse-snow-angel":{"start":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/reverse-snow-angels/start.webp","peak":"https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/2786aefa4b36a08faeca8114e0d1eb0af3ef6732/images/reverse-snow-angels/end.webp","synthetic":true,"mannequin":true}});
 const cues={
 'goblet-squat':'ഭാരം നെഞ്ചിന് അടുത്തായി പിടിക്കുക. മുട്ടുകൾ കാൽവിരലുകളുടെ ദിശയിൽ വളച്ച് താഴുക; പാദം മുഴുവൻ നിലത്ത് വയ്ക്കുക.',
 'push-up':'തല മുതൽ കുതികാൽ വരെ ശരീരം നേരെ. കൈമുട്ട് ഏകദേശം 30–45 ഡിഗ്രി ചരിവിൽ. നെഞ്ച് പതുക്കെ താഴ്ത്തി തള്ളിയുയർത്തുക.',
@@ -445,11 +446,11 @@ export function showDemo(ex){
  else if(m){
   const img=document.createElement('img');img.className='demo-photo';img.alt=ex.name+' exercise position';img.src=photo(m,1);panel.append(img);
   const controls=document.createElement('div');controls.className='demo-controls';const note=document.createElement('span');note.textContent=!m.peak?tr('Single position illustration','പോസിഷൻ ചിത്രം'):tr('Start / finish illustration playback · not full-motion video','തുടക്കവും അവസാനവും കാണിക്കുന്ന ചിത്രങ്ങൾ · പൂർണ വീഡിയോ അല്ല');
-  controls.append(note);if(m.synthetic)note.textContent=tr('AI-created position illustration · not a form-verified video','AI ചിത്രീകരണം · പരിശോധിച്ച വീഡിയോ അല്ല');if(ex.id==='neck-isometric')note.textContent=tr('Side-resistance position illustrated; use written cues for other directions.','വശത്തേക്കുള്ള പ്രതിരോധം ചിത്രത്തിൽ; മറ്റു ദിശകൾക്ക് നിർദ്ദേശം വായിക്കുക.');
+  controls.append(note);if(m.synthetic)note.textContent=tr('AI-created position illustration · not a form-verified video','AI ചിത്രീകരണം · പരിശോധിച്ച വീഡിയോ അല്ല');if(m.mannequin)note.textContent=tr('Mannequin position sequence · keep chest supported and lift only slightly; illustrations exaggerate the lift.','മോഡൽ പോസിഷനുകൾ · നെഞ്ച് നിലത്ത് പിന്താങ്ങി ചെറിയ ഉയർച്ച മാത്രം ചെയ്യുക.');if(ex.id==='neck-isometric')note.textContent=tr('Side-resistance position illustrated; use written cues for other directions.','വശത്തേക്കുള്ള പ്രതിരോധം ചിത്രത്തിൽ; മറ്റു ദിശകൾക്ക് നിർദ്ദേശം വായിക്കുക.');
   if(Boolean(m.peak)){
    const btn=document.createElement('button');btn.className='light-btn';btn.textContent=tr('Play positions','ഡെമോ പ്ലേ ചെയ്യുക');let index=1;const preload=new Image();preload.src=photo(m,2);
    btn.onclick=()=>{if(photoTimer){stopDemo();btn.textContent=tr('Play sequence','ഡെമോ പ്ലേ ചെയ്യുക');return;}btn.textContent=tr('Pause','നിർത്തുക');photoTimer=setInterval(()=>{index=index===1?2:1;img.src=photo(m,index)},1500);};
-   const frame=document.createElement('button');frame.className='light-btn';frame.type='button';frame.textContent=tr('Next position','അടുത്ത പോസിഷൻ');frame.onclick=()=>{stopDemo();btn.textContent=tr('Play positions','ഡെമോ പ്ലേ ചെയ്യുക');index=index===1?2:1;img.src=photo(m,index)};controls.append(btn,frame);
+   const frame=document.createElement('button');frame.className='light-btn';frame.type='button';frame.textContent=tr('Next position','അടുത്ത പോസിഷൻ');frame.onclick=()=>{stopDemo();btn.textContent=tr('Play positions','ഡെമോ പ്ലേ ചെയ്യുക');index=index===1?2:1;img.src=photo(m,index)};controls.append(btn,frame);if(m.mannequin&&localDemos[ex.id]){const motion=document.createElement('button');motion.className='light-btn';motion.type='button';motion.textContent=tr('View motion diagram','ചലന രേഖാചിത്രം');motion.onclick=()=>{stopDemo();panel.replaceChildren();showLocalDemo(ex,panel,{local:ex.id});};controls.append(motion);}
   }
   img.onerror=()=>{stopDemo();img.remove();controls.textContent=tr('Photo unavailable. Follow the written guidance.','ചിത്രം ലഭ്യമല്ല. നിർദ്ദേശങ്ങൾ വായിക്കുക.');};
   panel.append(controls);
