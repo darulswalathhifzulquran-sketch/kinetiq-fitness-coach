@@ -1988,6 +1988,37 @@ const foods=[
 ["peanutbutter","Peanut butter / നിലക്കടല ബട്ടർ","20 g unsweetened",118,5,4,10,10,"fat","veg"],
 ["dates","Dates / ഈന്തപ്പഴം","30 g",84,0.7,22.5,0.1,10,"carbs","veg"],
 ["raisins","Raisins / ഉണക്കമുന്തിരി","30 g",90,0.9,24,0.2,12,"carbs","veg"]
+,
+["pathiri","Rice pathiri / പത്തിരി","1 medium (45 g), plain",92,1.5,20,0.3,4,"carbs","veg"],
+["poori","Poori / പൂരി","1 medium (35 g), fried",110,2.5,15,4.5,7,"carbs","veg"],
+["porotta","Kerala porotta / പൊറോട്ട","1 medium (80 g)",260,5,36,11,15,"carbs","veg"],
+["masaladosa","Masala dosa / മസാല ദോശ","1 medium (180 g)",280,6,42,9,30,"carbs","veg"],
+["neyappam","Neyyappam / നെയ്യപ്പം","1 medium (45 g)",150,1.5,24,5,10,"carbs","veg"],
+["vada","Uzhunnu vada / ഉഴുന്നുവട","1 medium (50 g)",145,5,17,6,10,"carbs","veg"],
+["pazhampori","Banana fritter / പഴംപൊരി","1 medium (75 g)",190,2,31,6,12,"carbs","veg"],
+["kanji","Rice kanji / കഞ്ഞി","250 g thin cooked rice porridge",130,2.7,28,0.3,5,"carbs","veg"],
+["neychoru","Ghee rice / നെയ്ച്ചോറ്","150 g cooked",260,4,42,8,18,"carbs","veg"],
+["biriyani","Chicken biryani / ചിക്കൻ ബിരിയാണി","250 g cooked rice and chicken",430,20,52,16,70,"carbs","meat"],
+["sambar","Sambar / സാമ്പാർ","150 g cooked",100,4.5,15,2.5,10,"protein","veg"],
+["kadala_curry","Kadala curry / കടലക്കറി","150 g cooked with gravy",190,9,25,6,12,"protein","veg"],
+["egg_curry","Egg curry / മുട്ടക്കറി","150 g gravy with 1 egg",165,8,9,11,15,"protein","egg"],
+["fish_curry","Fish curry / മീൻകറി","150 g with 80 g edible fish",175,18,5,9,30,"protein","meat"],
+["chicken_curry","Chicken curry / കോഴിക്കറി","150 g with 80 g edible chicken",210,20,6,12,35,"protein","meat"],
+["beef_curry","Beef curry / ബീഫ് കറി","150 g cooked",240,22,6,14,45,"protein","meat"],
+["omelette","Omelette / ഓംലെറ്റ്","1 egg with 5 g oil",117,6.3,0.4,9.8,10,"protein","egg"],
+["avial","Avial / അവിയൽ","150 g cooked",145,4,16,8,15,"fruitveg","veg"],
+["thoran","Thoran / തോരൻ","100 g cooked vegetables with coconut",105,3,10,6,10,"fruitveg","veg"],
+["olan","Olan / ഓലൻ","150 g cooked",120,4,15,5,12,"fruitveg","veg"],
+["coconut_chutney","Coconut chutney / തേങ്ങ ചമ്മന്തി","30 g prepared",85,1.3,4,7,5,"fat","veg"],
+["tea","Milk tea / പാൽ ചായ","150 ml, 1 tsp sugar",65,1.8,10,2,8,"carbs","veg"],
+["blacktea","Black tea / കട്ടൻ ചായ","150 ml, unsweetened",2,0,0.4,0,3,"carbs","veg"],
+["sugar","Sugar / പഞ്ചസാര","5 g (1 tsp)",20,0,5,0,1,"carbs","veg"],
+["ghee","Ghee / നെയ്യ്","5 g (1 tsp)",45,0,0,5,5,"fat","veg"],
+["coconutmilk","Coconut milk / തേങ്ങാപ്പാൽ","50 ml full-fat",100,1,2,10,8,"fat","veg"],
+["pappadam","Pappadam / പപ്പടം","1 small (10 g), fried",48,2,5,2,3,"carbs","veg"],
+["payasam","Payasam / പായസം","150 ml prepared",220,4,36,7,25,"carbs","veg"],
+["nendran","Nendran banana / നേന്ത്രപ്പഴം","100 g edible",122,1.3,32,0.4,9,"fruitveg","veg"],
+["white_rice","White rice / വെള്ളച്ചോറ്","150 g cooked",195,4,42,0.4,4,"carbs","veg"]
 ].map(([id,name,portion,kcal,p,c,f,cost,group,diet])=>({id,name,portion,kcal,p,c,f,cost,group,diet}));
 const byId=Object.fromEntries(foods.map(f=>[f.id,f]));
 const recipes=[
@@ -1999,10 +2030,11 @@ const recipes=[
 const additionalRecipes=[[["Aval, milk & dates",[["poha",1],["milk",1],["dates",0.5],["peanuts",1]]],["Ragi porridge & banana",[["ragi",1],["milk",1],["banana",1],["peanutbutter",1]]],["Idiyappam & cowpea",[["idiyappam",2],["cowpea",1],["papaya",1]]],["Upma & boiled eggs",[["upma",1.5],["egg",2],["orange",1]]],["Dosa & urad",[["dosa",2],["urad",1],["buttermilk",1]]],["Broken wheat & soybeans",[["wheat",2],["soybeans",1],["banana",1]]]],[["Millet & chicken thigh",[["millet",2],["chickenthigh",1],["beans",1],["oil",1]]],["Rice & tilapia",[["rice",2],["tilapia",1],["cabbage",1],["oil",1]]],["Rice & cowpea",[["rice",2],["cowpea",1.5],["pumpkin",1],["oil",1]]],["Chapati & beef",[["chapati",3],["beef",1],["carrot",1],["oil",1]]],["Rice & prawns",[["rice",2],["prawns",1],["beet",1],["oil",1]]],["Millet & masoor",[["millet",2],["masoor",1.5],["greens",1],["oil",1]]],["Rice & soybeans",[["rice",2],["soybeans",1.5],["tomato",1],["oil",1]]],["Chapati & black gram",[["chapati",3],["urad",1.5],["cabbage",1],["oil",1]]]],[["Yogurt, mango & seeds",[["yogurt",1],["mango",1],["sunflower",1]]],["Corn & buttermilk",[["corn",1.5],["buttermilk",1],["peanuts",1]]],["Sprouts & roasted chana",[["sprouts",1],["roastchana",1],["guava",1]]],["Apple & peanut toast",[["apple",1],["bread",1],["peanutbutter",1]]],["Milk, dates & walnuts",[["milk",1],["dates",1],["walnut",0.5]]],["Watermelon & chana",[["watermelon",1],["roastchana",1],["pumpkinseed",0.5]]],["Curd, pineapple & seeds",[["curd",1],["pineapple",1],["sunflower",1]]]],[["Idiyappam & egg curry",[["idiyappam",2],["egg",2],["tomato",1],["oil",1]]],["Barley & chicken",[["barley",2],["chicken",1],["beans",1],["oil",1]]],["Rice & masoor dal",[["rice",1.5],["masoor",1.5],["cabbage",1],["oil",1]]],["Chapati & cowpea",[["chapati",3],["cowpea",1.5],["beet",1],["oil",1]]],["Sweet potato & tilapia",[["sweetpotato",2],["tilapia",1],["greens",1],["oil",1]]],["Millet & tofu",[["millet",2],["tofu",1.5],["carrot",1],["oil",1]]],["Rice & chickenthigh",[["rice",2],["chickenthigh",1],["pumpkin",1],["oil",1]]],["Broken wheat & black gram",[["wheat",2],["urad",1.5],["beans",1],["oil",1]]]]];
 additionalRecipes.forEach((group,i)=>recipes[i].push(...group));
 const affordableRecipes=[[["Ragi & green gram",[["ragi",1],["moong",0.5],["peanuts",0.5]]],["Aval & roasted chana",[["poha",1],["roastchana",0.5],["coconut",0.5]]],["Broken wheat & red lentils",[["wheat",1.5],["masoor",0.75],["oil",0.5]]],["Rice & boiled egg",[["rice",1.5],["egg",1],["greens",0.5]]],["Chapati & cowpea",[["chapati",2],["cowpea",0.75],["oil",0.5]]],["Puttu & green gram",[["puttu",1],["moong",0.75]]],["Oats & peanuts",[["oats",1],["peanuts",1],["banana",0.5]]]],[["Rice & red lentils",[["rice",2],["masoor",1],["cabbage",0.5],["oil",1]]],["Rice & black gram",[["rice",2],["urad",1],["greens",0.5],["oil",1]]],["Rice, cowpea & pumpkin",[["rice",2],["cowpea",1],["pumpkin",0.5],["oil",1]]],["Chapati, soy & cabbage",[["chapati",3],["soy",1],["cabbage",0.5],["oil",1]]],["Rice, egg & tomato",[["rice",2],["egg",1],["tomato",0.5],["oil",1]]],["Rice, soy & peanuts",[["rice",2],["soy",0.75],["peanuts",0.5],["oil",0.5]]]],[["Banana & roasted chana",[["banana",0.5],["roastchana",0.75]]],["Papaya & peanuts",[["papaya",0.5],["peanuts",0.75]]],["Boiled egg & banana",[["egg",1],["banana",0.5]]],["Aval & peanuts",[["poha",0.5],["peanuts",0.75]]],["Buttermilk & roasted chana",[["buttermilk",0.5],["roastchana",0.75]]],["Green gram & coconut",[["moong",0.5],["coconut",0.5]]],["Milk & roasted chana",[["milk",0.5],["roastchana",0.5]]]],[["Chapati & red lentils",[["chapati",3],["masoor",1],["oil",1]]],["Rice & black gram",[["rice",2],["urad",1],["cabbage",0.5],["oil",1]]],["Rice, cowpea & coconut",[["rice",2],["cowpea",1],["coconut",0.5],["oil",1]]],["Chapati & soybean curry",[["chapati",3],["soybeans",1],["oil",1]]],["Rice, egg & greens",[["rice",2],["egg",1],["greens",0.5],["oil",1]]],["Rice, chickpeas & pumpkin",[["rice",2],["chana",1],["pumpkin",0.5],["oil",1]]],["Broken wheat & soy",[["wheat",2],["soy",1],["oil",1]]]]];affordableRecipes.forEach((g,i)=>recipes[i].push(...g));
+const keralaRecipes=[[["Pathiri & green gram",[["pathiri",2],["moong",1],["coconut",0.25]]],["Idli & sambar",[["idli",1],["sambar",1],["coconut_chutney",0.5]]],["Appam & kadala",[["appam",2],["kadala_curry",1]]],["Puttu & Nendran",[["puttu",1.5],["nendran",1],["milk",0.5]]],["Dosa & omelette",[["dosa",1],["omelette",1],["sambar",0.5]]],["Idiyappam & kadala",[["idiyappam",1.5],["kadala_curry",1]]],["Kanji & green gram",[["kanji",2],["moong",1],["coconut",0.5]]],["Pathiri & egg curry",[["pathiri",2],["egg_curry",1]]],["Poori & kadala",[["poori",2],["kadala_curry",1]]]],[["Matta rice, sambar & thoran",[["rice",2],["sambar",1],["thoran",1],["curd",0.5]]],["Rice & fish curry",[["rice",2],["fish_curry",1],["thoran",0.5]]],["Rice & chicken curry",[["rice",2],["chicken_curry",1],["cucumber",0.5]]],["Rice, kadala & avial",[["rice",2],["kadala_curry",1],["avial",0.5]]],["Rice, olan & green gram",[["rice",2],["olan",1],["moong",1]]],["White rice, dal & thoran",[["white_rice",2],["dal",1],["thoran",0.5]]]],[["Nendran & roasted chana",[["nendran",1],["roastchana",0.5]]],["Milk tea & boiled egg",[["tea",1],["egg",1]]],["Curd & Nendran",[["curd",0.5],["nendran",1]]],["Puttu & green gram snack",[["puttu",0.75],["moong",0.5]]],["Vada & buttermilk",[["vada",1],["buttermilk",1]]]],[["Pathiri & chicken curry",[["pathiri",3],["chicken_curry",1],["cucumber",0.5]]],["Pathiri & kadala",[["pathiri",3],["kadala_curry",1],["thoran",0.5]]],["Idiyappam & egg curry",[["idiyappam",1.5],["egg_curry",1]]],["Kanji, green gram & thoran",[["kanji",2],["moong",1],["thoran",0.5]]],["Appam & fish curry",[["appam",2],["fish_curry",1]]],["Kappa & fish curry",[["tapioca",2],["fish_curry",1],["greens",0.5]]],["Rice, sambar & curd",[["rice",1.5],["sambar",1],["curd",0.5]]]]];keralaRecipes.forEach((g,i)=>recipes[i].push(...g));
 const zero=()=>({kcal:0,p:0,c:0,f:0,cost:0});
 const sum=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k]+b[k]]));
 const calc=(items,prices={})=>items.reduce((t,[id,n])=>{const f=byId[id];return sum(t,{kcal:f.kcal*n,p:f.p*n,c:f.c*n,f:f.f*n,cost:(prices[id]??f.cost)*n})},zero());
-function optimize({budget,target,diet="all",prices={},goal="build",economy=true,avoid=[],previous=[],excluded=[]}){
+function optimize({budget,target,diet="all",prices={},goal="build",economy=true,avoid=[],previous=[],excluded=[],cuisine="mixed"}){
 if(!Number.isFinite(budget)||budget<=0)return null;
 const allowed=id=>!excluded.includes(id)&&(diet==="all"||byId[id].diet==="veg"||(diet==="egg"&&byId[id].diet==="egg"));
 const unitCost=id=>prices[id]??byId[id].cost;
@@ -2013,7 +2045,8 @@ const economyRecipes=[
  [["Rice, soy & vegetables",[["rice",2],["soy",1],["veg",.5],["oil",1]]],["Chapati & green gram",[["chapati",3],["moong",1],["greens",.5],["oil",1]]],["Rice, dal & peanuts",[["rice",2],["dal",1],["peanuts",.5],["oil",1]]]]
 ];
 const fractions=[.25,.32,.15,.28];
-const opts=recipes.map((group,i)=>[...group,...economyRecipes[i]].filter(([,it])=>it.every(([id])=>allowed(id))).flatMap(([name,it])=>[.25,.5,.75,1,1.25,1.5,1.75,2].map(scale=>{
+const regional=new Set(keralaRecipes.flat().map(x=>x[0]));
+const opts=recipes.map((group,i)=>[...(cuisine==="kerala"?keralaRecipes[i]:group),...economyRecipes[i]].filter(([,it])=>it.every(([id])=>allowed(id))).flatMap(([name,it])=>[.25,.5,.75,1,1.25,1.5,1.75,2].map(scale=>{
  const items=it.map(([id,n])=>[id,id==="egg"?Math.max(1,Math.round(n*scale)):n*scale]);
  if(items.some(([id,n])=>id==="soy"&&n>1.5||id==="egg"&&n>3))return null;
  return {name,items,total:calc(items,prices)};
@@ -2030,7 +2063,7 @@ const penalty=meals=>{
  const repeats=[...count.values()].reduce((n,x)=>n+Math.max(0,x-1),0);
  const produce=new Set(meals.flatMap(m=>m.items.filter(([id])=>byId[id].group==="fruitveg").map(([id])=>id))).size;
  const soy=meals.reduce((v,m)=>v+m.items.filter(([id])=>id==="soy").reduce((n,[,q])=>n+q,0),0);
- return (protein.length-new Set(protein).size)*.5+repeats*.18+Math.max(0,soy-1.5)*.5-produce*(goal==="maintain"?.32:goal==="lose"?.23:.12)+meals.filter(m=>avoid.includes(m.name)).length*.85;
+ return (protein.length-new Set(protein).size)*.65+repeats*.23+Math.max(0,soy-1.5)*.8-produce*(goal==="maintain"?.35:goal==="lose"?.30:.16)+meals.filter(m=>avoid.includes(m.name)).length*.35+(cuisine==="kerala"?meals.filter(m=>!regional.has(m.name)).length*.5:0);
 };
 let beam=[{total:zero(),meals:[]}],frac=0;
 for(let i=0;i<4;i++){
@@ -2046,7 +2079,7 @@ for(let i=0;i<4;i++){
 if(beam.length){
  const seen=new Set(),unique=beam.filter(x=>{const k=sig(x.meals);if(seen.has(k))return false;seen.add(k);return true});
  const unseen=unique.filter(x=>!previous.includes(sig(x.meals)));
- const best=(unseen.length?unseen:unique)[0];
+ const close=unseen.filter(x=>x.score<=unique[0].score+1.25);const best=(close.length?close:unseen.length?unseen:unique)[0];
  return {...best,partial:best.total.kcal<target.kcal*.9||best.total.p<target.p*.9,basket:false,repeatedMenu:previous.includes(sig(best.meals))};
 }
 // Below even the smallest meal combination: estimate a partial ingredient basket.
@@ -2075,7 +2108,20 @@ function estimateEnergy({weight,height,age,sex,activity}){
  return {bmi,bmr,maintenance,build,lose:Math.round(lose),lossAllowed:bmi>=18.5&&lose<maintenance};
 }
 const targetFor=(maintenance,weight,goal,energy=null)=>{const kcal=Math.round(energy?(goal==="build"?energy.build:goal==="lose"?energy.lose:energy.maintenance):(goal==="build"?maintenance+250:goal==="lose"?Math.max(1500,maintenance-250):maintenance));const p=Math.round(weight*(goal==="lose"?1.8:goal==="build"?1.6:1.4)),f=Math.round(kcal*.28/9),c=Math.max(0,Math.round((kcal-4*p-9*f)/4));return {kcal,p,c,f}};
-return {foods,recipes,calc,optimize,targetFor,estimateEnergy};
+function foodUnits(f){
+ const weight=f.portion.match(/(\d+(?:\.\d+)?)\s*(g|ml)\b/i);
+ const units=[{key:"serving",label:"Serving ("+f.portion+")",factor:1}];
+ if(weight)units.push({key:weight[2].toLowerCase(),label:weight[2].toLowerCase(),factor:1/Number(weight[1])});
+ const count=f.portion.match(/^(\d+)\s+(?:large|medium|small|slices?)\b/i);
+ if(count)units.push({key:"piece",label:"Piece / count",factor:1/Number(count[1])});
+ if(f.id==="omelette"||f.id==="chapati") {if(!units.some(u=>u.key==="piece"))units.push({key:"piece",label:"Piece / count",factor:1});}
+ return units;
+}
+function diaryTotals(rows,prices={}){
+ const items=rows.map(row=>{const f=byId[row.id];const u=f&&foodUnits(f).find(x=>x.key===row.unit);if(!u||!Number.isFinite(row.qty)||row.qty<=0)throw Error("Invalid food or portion");return [row.id,row.qty*u.factor]});
+ return calc(items,prices);
+}
+return {foods,recipes,calc,optimize,targetFor,estimateEnergy,foodUnits,diaryTotals};
 }
 function mountNutritionStudio(){
 const host=document.querySelector("#nutritionView");if(!host||host.querySelector("#nutritionStudio"))return;
